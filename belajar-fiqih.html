@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lembah Fiqih – RPG Adventure Edition</title>
+  <meta name="theme-color" content="#f4f8fa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght=400;600;700;800;900&family=Poppins:wght=500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --orange-main: #ea580c;  
+      --orange-light: #f97316; 
+      --orange-soft: #ffedd5;  
+      --text-dark: #7c2d12;       
+      --track-bg: #fed7aa;     
+      --teal-game: #0d9488;
+      --teal-soft: #ccfbf1;
+      
+      --bg-app: #f4f8fa;
+      --card: #ffffff;
+      --muted: #5b6b7a;
+      --shadow: 0 14px 30px rgba(15, 23, 42, 0.05);
+      --r-xl: 28px;
+      --r-lg: 22px;
+      --r-md: 18px;
+      --ff-display: 'Poppins', sans-serif;
+      --ff-body: 'Nunito', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100vh; background: #eef4f8;
+      display: flex; justify-content: center; align-items: flex-start;
+      font-family: var(--ff-body); color: #1e293b;
+    }
+
+    .app-container {
+      width: 100%; max-width: 375px; min-height: 100vh;
+      background: var(--bg-app); box-shadow: 0 0 30px rgba(15, 23, 42, 0.08);
+      position: relative; overflow-x: hidden; display: flex; flex-direction: column;
+    }
+
+    /* Topbar Layout */
+    .topbar-minimal { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 10px; }
+    .btn-back-round {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; 
+      background: #ffffff; color: var(--orange-main); font-size: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      transition: transform .2s ease; text-decoration: none;
+    }
+    .btn-back-round:active { transform: scale(.94); }
+    
+    .xp-badge-pill {
+      display: flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
+      background: #ffffff; color: var(--text-dark); font-size: 13px; font-weight: 800; border: 2px solid var(--orange-main);
+    }
+    .xp-badge-pill i { color: #f59e0b; font-size: 14px; }
+
+    /* Progress Section */
+    .progress-section { padding: 8px 16px 14px; }
+    .progress-title-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--ff-display); font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 6px;
+    }
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--track-bg); }
+    .progress-fill { height: 100%; width: 20%; border-radius: 999px; background: var(--orange-main); transition: width 0.5s ease; }
+
+    /* Hero Banner */
+    .hero-banner {
+      margin: 0 16px 16px; border-radius: var(--r-xl); padding: 20px 16px;
+      background: linear-gradient(135deg, var(--orange-main) 0%, var(--orange-light) 100%);
+      color: #ffffff; position: relative; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+    }
+    .hero-label { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; opacity: 0.9; font-weight: 700; }
+    .hero-title { font-family: var(--ff-display); font-size: 19px; font-weight: 800; margin-top: 2px; line-height: 1.25; }
+
+    /* Navigasi Tab Utama */
+    .tab-nav-container { margin: 0 16px 12px; }
+    .tab-flex { display: flex; gap: 6px; }
+    .tab-trigger {
+      flex: 1; padding: 10px 2px; border-radius: 14px; font-size: 11px; font-weight: 800;
+      background: #ffffff; color: var(--muted); text-align: center; border: 1px solid rgba(0,0,0,0.05);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02); transition: all .2s; cursor: pointer;
+    }
+    .tab-trigger.active { background: var(--orange-main); color: #ffffff; box-shadow: 0 6px 14px rgba(0,0,0,0.1); }
+
+    /* Panels Layout */
+    .main-content-panels { margin: 0 16px 20px; flex: 1; }
+    .panel-item { display: none; }
+    .panel-item.active { display: block; animation: smoothReveal 0.3s ease; }
+
+    /* Kartu Wadah */
+    .content-box-card {
+      background: #ffffff; border-radius: var(--r-xl); padding: 16px;
+      box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.02); margin-bottom: 16px;
+    }
+    .card-headline {
+      font-family: var(--ff-display); font-size: 14px; font-weight: 800;
+      color: var(--text-dark); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-headline div { display: flex; align-items: center; gap: 8px; }
+
+    /* List Node Map Misi Game */
+    .timeline-stack { display: flex; flex-direction: column; gap: 12px; }
+    
+    .clickable-mission-node {
+      display: flex; align-items: center; gap: 14px; background: #fafafa; padding: 14px 14px; border-radius: 18px;
+      border: 2px solid #f1f5f9; cursor: pointer; transition: all 0.2s ease; position: relative;
+    }
+    .clickable-mission-node:hover { transform: translateY(-2px); background: #fdf8f5; border-color: var(--track-bg); }
+    .clickable-mission-node.shake-animation { animation: shakeEffect 0.4s ease; }
+
+    .node-num {
+      width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; color: #64748b;
+      display: grid; place-items: center; font-weight: 900; font-size: 14px; flex-shrink: 0; transition: all 0.3s;
+    }
+    .clickable-mission-node.unlocked .node-num { background: var(--orange-main); color: #ffffff; }
+
+    .node-text { flex: 1; }
+    .node-text h4 { font-family: var(--ff-display); font-size: 13px; font-weight: 800; color: #475569; display: flex; align-items: center; justify-content: space-between; }
+    .clickable-mission-node.unlocked .node-text h4 { color: #1e293b; }
+    .node-text p { font-size: 11.5px; color: #94a3b8; margin-top: 2px; line-height: 1.35; }
+    .clickable-mission-node.unlocked .node-text p { color: var(--muted); }
+
+    .lock-badge { font-size: 14px; color: #94a3b8; transition: all 0.3s; }
+    .clickable-mission-node.locked .lock-badge {
+      color: #d97706; animation: lockGlow 1.5s infinite alternate;
+    }
+
+    /* DESIGN MODAL LAYER STORY */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.6); z-index: 999; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease; display: flex; justify-content: center; align-items: flex-end;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+    .modal-sheet-content {
+      width: 100%; max-width: 375px; max-height: 75%; background: #ffffff;
+      border-top-left-radius: var(--r-xl); border-top-right-radius: var(--r-xl);
+      transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; flex-direction: column; box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+    }
+    .modal-sheet-content.active { transform: translateY(0); }
+
+    .modal-header {
+      padding: 18px 16px; background: #ffffff; border-top-left-radius: var(--r-xl); border-top-right-radius: var(--r-xl);
+      display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9;
+    }
+    .modal-header h3 { font-family: var(--ff-display); font-size: 15px; font-weight: 800; color: #1e293b; }
+    
+    .btn-close-modal {
+      background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%;
+      cursor: pointer; color: #64748b; font-size: 14px; display: grid; place-items: center;
+    }
+
+    .modal-body-story { padding: 20px 16px; overflow-y: auto; text-align: center; }
+    .story-avatar { width: 70px; height: 70px; background: var(--orange-soft); border-radius: 50%; display: grid; place-items: center; margin: 0 auto 12px; font-size: 32px; }
+    .story-bubble { background: #f8fafc; border-radius: 16px; padding: 14px; font-size: 13px; color: #334155; line-height: 1.5; font-weight: 600; margin-bottom: 18px; border: 1px dashed var(--track-bg); }
+    
+    .btn-go-materi {
+      width: 100%; padding: 12px; border-radius: 16px; font-size: 13px; font-weight: 800;
+      color: #ffffff; background: var(--teal-game); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    /* BUKU SAKU TIMELINE LENGKAP */
+    .book-scroll-container { display: flex; flex-direction: column; gap: 16px; position: relative; padding-left: 16px; }
+    .book-scroll-container::before {
+      content: ''; position: absolute; top: 10px; left: 14px; bottom: 10px; width: 4px;
+      background: var(--teal-game); border-radius: 2px;
+    }
+    .image-step-card {
+      background: #ffffff; border-radius: 20px; padding: 14px 14px 14px 28px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02); position: relative; border: 1px solid #f1f5f9;
+    }
+    .image-step-card::before {
+      content: ''; position: absolute; left: -7px; top: 18px; width: 10px; height: 10px;
+      border-radius: 50%; background: #ffffff; border: 3px solid var(--teal-game); box-shadow: 0 0 0 4px #ffffff;
+    }
+    .step-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--teal-game); }
+    .step-heading { font-family: var(--ff-display); font-size: 13px; font-weight: 800; color: #1e293b; margin: 2px 0 6px; }
+    .btn-rahasia-sah {
+      display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px;
+      background: var(--teal-soft); color: var(--teal-game); border-radius: 99px; font-size: 10.5px; font-weight: 800; border: none; cursor: pointer;
+    }
+    
+    /* Ruang Informasi Ilmiah Madzhab */
+    .madzhab-note-box {
+      margin-top: 10px; padding: 12px; background: #f8fafc; border-left: 4px solid var(--teal-game);
+      border-radius: 8px; font-size: 11px; color: #475569; line-height: 1.4;
+    }
+
+    /* KUIS ARENA DINAMIS 3 OPSI */
+    .quiz-container-stack { display: flex; flex-direction: column; gap: 16px; }
+    .quiz-group-box { background: #fafafa; padding: 14px; border-radius: 18px; border: 1px solid #f1f5f9; }
+    .quiz-title { font-size: 12.5px; font-weight: 800; margin-bottom: 10px; color: #334155; line-height: 1.4; }
+    .quiz-options-vertical { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-option-btn {
+      width: 100%; text-align: left; padding: 12px; border-radius: 14px;
+      border: 1px solid #e2e8f0; background: #ffffff; font-size: 12px; color: #1e293b; cursor: pointer;
+      transition: all 0.2s ease; font-weight: 600;
+    }
+    .quiz-option-btn.correct { background: #f0fdf4; border-color: #bbf7d0; color: #166534; font-weight: 800; }
+    .quiz-option-btn.wrong { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+
+    /* Checklist Misi Nyata / Aksi Interaktif Checkbox */
+    .checklist-container-stack { display: flex; flex-direction: column; gap: 8px; }
+    .checklist-row-interactive {
+      display: flex; align-items: center; justify-content: space-between; padding: 12px 14px;
+      background: var(--orange-soft); border-radius: 14px; font-size: 12px; font-weight: 700; color: var(--text-dark);
+      cursor: pointer; transition: background 0.2s;
+    }
+    .checklist-row-interactive input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--orange-main); cursor: pointer;
+    }
+    .btn-submit-action {
+      width: 100%; padding: 12px; border-radius: 16px; font-size: 13px; font-weight: 800;
+      color: #ffffff; background: var(--orange-main); border: none; cursor: pointer; margin-top: 10px;
+    }
+    .btn-submit-action.completed { background: #10b981; }
+
+    /* Toast Custom */
+    .toast-pop {
+      position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%);
+      background: #1e293b; color: #ffffff; padding: 12px 20px; border-radius: 16px;
+      font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 2000; width: 90%; max-width: 340px; text-align: left;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); line-height: 1.4;
+    }
+    .toast-pop.active { opacity: 1; }
+
+    /* Keyframes */
+    @keyframes lockGlow { from { transform: scale(1); filter: drop-shadow(0 0 2px #f59e0b); } to { transform: scale(1.1); filter: drop-shadow(0 0 8px #f59e0b); } }
+    @keyframes shakeEffect {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    @keyframes smoothReveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="topbar-minimal">
+      <a href="index.html" class="btn-back-round"><i class="fa-solid fa-chevron-left"></i></a>
+      <div class="xp-badge-pill"><i class="fa-solid fa-star"></i> <span id="xpText">0 XP</span></div>
+    </header>
+
+    <section class="progress-section">
+      <div class="progress-title-row"><span id="progressTitle">Level 1: Pendekar Bersuci</span><span id="progressPercent">20%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="mainProgress"></div></div>
+    </section>
+
+    <section class="hero-banner">
+      <div class="hero-label">Peta Misi Utama</div>
+      <h1 class="hero-title">Kampung Petualang Fiqih</h1>
+    </section>
+
+    <!-- NAVIGASI TAB UTAMA -->
+    <nav class="tab-nav-container">
+      <div class="tab-flex">
+        <button class="tab-trigger active" data-target="map" id="tabMapBtn">🗺️ Misi</button>
+        <button class="tab-trigger" data-target="buku" id="tabBukuBtn">📖 Buku Saku</button>
+        <button class="tab-trigger" data-target="tantangan" id="tabKuisBtn">🎬 Kuis</button>
+        <button class="tab-trigger" data-target="aksi" id="tabAksiBtn">🚀 Aksi Nyata</button>
+      </div>
+    </nav>
+
+    <!-- AREA KONTEN AKTIF -->
+    <main class="main-content-panels">
+      
+      <!-- TAB 1: PETA JALUR MAP MISI -->
+      <article class="panel-item active" id="panel-map">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div><i class="fa-solid fa-flag-checkered" style="color:var(--orange-main);"></i> Gerbang Perjalanan Fiqih</div></h2>
+          
+          <div class="timeline-stack">
+            <!-- MISI 1 -->
+            <div class="clickable-mission-node unlocked" onclick="triggerMissionClick('wudhu')">
+              <div class="node-num">1</div>
+              <div class="node-text">
+                <h4>Misi Wudhu Tertib</h4>
+                <p>Membuka rahasia kesucian air wudhu pahlawan.</p>
+              </div>
+              <div class="lock-badge" id="badge-wudhu"><i class="fa-solid fa-circle-play" style="color: var(--orange-main);"></i></div>
+            </div>
+
+            <!-- MISI 2 -->
+            <div id="node-tayamum" class="clickable-mission-node locked" onclick="triggerMissionClick('tayamum')">
+              <div class="node-num">2</div>
+              <div class="node-text">
+                <h4>Misi Simulator Tayamum</h4>
+                <p>Misteri bersuci dengan debu gurun pasir sakti.</p>
+              </div>
+              <div class="lock-badge" id="badge-tayamum"><i class="fa-solid fa-lock"></i></div>
+            </div>
+
+            <!-- MISI 3 -->
+            <div id="node-najis" class="clickable-mission-node locked" onclick="triggerMissionClick('najis')">
+              <div class="node-num">3</div>
+              <div class="node-text">
+                <h4>Misi Detektif Najis</h4>
+                <p>Membasmi kotoran dan mensucikan pakaian.</p>
+              </div>
+              <div class="lock-badge" id="badge-najis"><i class="fa-solid fa-lock"></i></div>
+            </div>
+
+            <!-- MISI 4 -->
+            <div id="node-shalat" class="clickable-mission-node locked" onclick="triggerMissionClick('shalat')">
+              <div class="node-num">4</div>
+              <div class="node-text">
+                <h4>Gerakan Ksatria Shalat</h4>
+                <p>Menghafal tiang agama dari Takbir hingga Salam.</p>
+              </div>
+              <div class="lock-badge" id="badge-shalat"><i class="fa-solid fa-lock"></i></div>
+            </div>
+
+            <!-- MISI 5 -->
+            <div id="node-puasa" class="clickable-mission-node locked" onclick="triggerMissionClick('puasa')">
+              <div class="node-num">5</div>
+              <div class="node-text">
+                <h4>Misi Benteng Puasa</h4>
+                <p>Uji ketahanan menahan lapar dan godaan makanan.</p>
+              </div>
+              <div class="lock-badge" id="badge-puasa"><i class="fa-solid fa-lock"></i></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TAB 2: PUSAT BUKU SAKU -->
+      <article class="panel-item" id="panel-buku">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div id="bukuSakuTitle"> Kitab Saku: Misi Wudhu Tertib</div></h2>
+          <div class="book-scroll-container" id="bukuSakuContentArea">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+          <!-- Tempat Teks Rujukan Ilmiah Madzhab -->
+          <div class="madzhab-note-box" id="madzhabInfoBox">
+            📌 <b>Rujukan Ilmiah:</b> Materi fiqih praktis ini dirangkum berdasarkan rukun dan ketentuan utama dalam <b>Madzhab Syafi'i</b> (Kitab Safinatun Najah & Fathul Qarib) yang umum digunakan di Indonesia.
+          </div>
+        </div>
+      </article>
+
+      <!-- TAB 3: TANTANGAN ARENA KUIS -->
+      <article class="panel-item" id="panel-tantangan">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div><i class="fa-solid fa-gamepad"></i> <span id="quizHeadlineTitle">Uji Tanding: Wudhu Tertib</span></div></h2>
+          <div class="quiz-container-stack" id="quizDynamicArea">
+            <!-- Soal kuis dimuat dinamis -->
+          </div>
+        </div>
+      </article>
+
+      <!-- TAB 4: MISI HARIAN (AKSI NYATA YANG INTERAKTIF) -->
+      <article class="panel-item" id="panel-aksi">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div id="aksiNyataTitle"><i class="fa-solid fa-square-check"></i> Jurnal Jaga Kesucian (Wudhu)</div></h2>
+          <p style="font-size: 11px; color: #64748b; margin-bottom: 12px;">Silakan centang amalan yang sudah kamu kerjakan hari ini sebelum dikirim:</p>
+          <div class="checklist-container-stack" id="aksiNyataDynamicArea">
+            <!-- Diisi otomatis dengan Checkbox Interaktif -->
+          </div>
+          <button class="btn-submit-action" id="btnSelesai">Kirim Jurnal Amalan ke Orang Tua! 🚀</button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- FIXED MODAL LAYER -->
+    <div class="modal-overlay" id="storyModalOverlay" onclick="forceCloseStory()">
+      <div class="modal-sheet-content" id="storyModalSheet" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <h3 id="storyHeaderTitle">Gerbang Misteri</h3>
+          <button class="btn-close-modal" onclick="forceCloseStory()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body-story">
+          <div class="story-avatar" id="storyCharacterIcon">🧙‍♂️</div>
+          <div class="story-bubble" id="storyTextBubble">Cerita pembuka...</div>
+          <button class="btn-go-materi" id="storyActionBtn">
+            <span>Pelajari Kunci Ilmunya 📖</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast-pop" id="toastNotification">Tips Sah!</div>
+
+  <script>
+    // DATABASE: Lengkap dengan referensi madzhab spesifik
+    const databaseMisi = {
+      wudhu: {
+        title: "Misi Wudhu Tertib",
+        avatar: "🌊",
+        prolog: "Selamat! Kamu membuka Gerbang Air Pancuran. Yuk pelajari urutan basuhan yang wajib (Rukun) dan yang bernilai bonus pahala (Sunnah)!",
+        madzhab: "📌 <b>Rujukan Madzhab Syafi'i:</b> Fardhu/rukun wudhu ada 6 perkara (Niat, membasuh wajah, membasuh kedua tangan, mengusap sebagian kepala, membasuh kaki, dan tertib). Selain itu bernilai Sunnah berhadiah pahala melimpah.",
+        actionsTitle: "Jurnal Praktik Wudhu Sakti",
+        actions: ["Membasuh seluruh anggota wudhu dengan tertib/berurutan", "Hemat air (tidak membuka kran terlalu deras/berlebihan)", "Membaca doa setelah selesai wudhu dengan menghadap kiblat"],
+        steps: [
+          { label: "Langkah 1", title: "Membaca Niat & Bismillah", tip: "[✨ SUNNAH BONUS] Membaca Bismillah di awal membuat setan lari kocar-kacir! Niat wajib dipasang di hati saat air menyentuh dahi." },
+          { label: "Langkah 2", title: "Mencuci Telapak Tangan", tip: "[✨ SUNNAH BONUS] Gosok sela-sela jari tangan agar kuman bekas main pasir hilang bersih!" },
+          { label: "Langkah 3", title: "Berkumur & Bersihkan Hidung", tip: "[✨ SUNNAH BONUS] Menghirup air ke hidung (Istinsyaq) lalu dikeluarkan terbukti ampuh menyapu debu rongga napas." },
+          { label: "Langkah 4", title: "Membasuh Muka Secara Rata", tip: "[🚨 RUKUN WAJIB] Wajib kena rata dari dahi atas tempat tumbuh rambut, sampai dagu, dan batas telinga kiri-kanan!" },
+          { label: "Langkah 5", title: "Membasuh Tangan ke Siku", tip: "[🚨 RUKUN WAJIB] Gulung baju tinggi-tinggi melewati sikut! Kulit sikut kering dikit saja bikin wudhu batal dan tidak sah." },
+          { label: "Langkah 6", title: "Mengusap Sebagian Kepala", tip: "[🚨 RUKUN WAJIB] Cukup basahi telapak tangan lalu usapkan ke sebagian rambut di area kepala (kulit kepala kena air)." },
+          { label: "Langkah 7", title: "Membasuh Kedua Telinga", tip: "[✨ SUNNAH BONUS] Sapu daun telinga bagian luar dan dalam. Pahala berwudhumu jadi makin sempurna luar biasa!" },
+          { label: "Langkah 8", title: "Membasuh Kaki ke Mata Kaki", tip: "[🚨 RUKUN WAJIB] Gosok sela jari kaki dengan jari kelingkingmu. Waspada tumit bagian belakang sering kering!" },
+          { label: "Langkah 9", title: "Tertib (Berurutan)", tip: "[🚨 RUKUN WAJIB] Harus dikerjakan sesuai urutan. Jika kamu basuh kaki sebelum membasuh muka, wudhumu dianggap gugur!" }
+        ],
+        quizzes: [
+          { q: "🕵️‍♂️ Kasus 1: Ketika sedang membasuh muka, Adi langsung meloncat membasuh kaki karena terburu-buru. Apakah wudhu Adi sah?", a: "A. Tetap sah, yang penting semua anggota wudhu basah", b: "B. Tidak sah, karena melanggar rukun tertib (berurutan)", c: "C. Sah, asalkan diganti dengan membaca istighfar", correct: "b" },
+          { q: "💨 Kasus 2: Manakah di bawah ini kejadian yang bisa membuat wudhu pahlawan langsung BATAL secara otomatis?", a: "A. Mengantuk sebentar tapi posisi duduknya tetap tegak", b: "B. Makan buah kurma manis setelah selesai wudhu", c: "C. Buang angin (kentut) atau buang air kecil", correct: "c" },
+          { q: "🌊 Kasus 3: Apa hukumnya melakukan gerakan menghirup air ke dalam hidung (Istinsyaq) saat wudhu?", a: "A. Wajib, kalau terlewat wudhumu batal", b: "B. Sunnah, berpahala tinggi tapi jika terlewat wudhu tetap sah", c: "C. Makruh, sebaiknya dihindari pahlawan", correct: "b" }
+        ]
+      },
+      tayamum: {
+        title: "Misi Simulator Tayamum",
+        avatar: "⏳",
+        prolog: "Waduh, ksatria tersesat di gurun gersang tanpa air! Yuk pelajari trik darurat tayamum. Ringkas, praktis, dan anti ribet!",
+        madzhab: "📌 <b>Rujukan Madzhab Syafi'i:</b> Tayamum hanya dilakukan setelah masuk waktu shalat, menggunakan debu murni yang suci (tidak bercampur semen/tepung), dan satu kali tayamum hanya bisa dipakai untuk satu kali shalat fardhu saja.",
+        actionsTitle: "Simulasi Darurat Gurun (Tayamum)",
+        actions: ["Mencari permukaan dinding/kaca bersih yang mengandung debu murni", "Meniup debu di tangan terlebih dahulu agar tipis sebelum diusap", "Mempraktikkan gerakan tayamum 1x usapan wajah & 1x usapan tangan"],
+        steps: [
+          { label: "Langkah 1", title: "Niat di Inside Hati & Bismillah", tip: "[🚨 RUKUN WAJIB] Ingat, tayamum cuma berlaku jika benar-benar tidak ada air atau pahlawan dilarang kena air oleh dokter karena sakit." },
+          { label: "Langkah 2", title: "Menepuk Tangan ke Debu Suci", tip: "[🚨 RUKUN WAJIB] Cari debu bersih di dinding bersih atau kaca jendela mobil. Tanah berlumpur atau basah tidak boleh dipakai!" },
+          { label: "Langkah 3", title: "Meniup Tangan yang Berdebu", tip: "[✨ SUNNAH BONUS] Tiup atau kibaskan tangan sekali sebelum ditempel ke wajah, agar debunya tipis dan wajahmu tidak belepotan." },
+          { label: "Langkah 4", title: "Mengusap Wajah Rata", tip: "[🚨 RUKUN WAJIB] Usapkan telapak tangan ke muka cukup SATU kali saja. Tidak perlu diulang sampai tiga kali layaknya wudhu." },
+          { label: "Langkah 5", title: "Mengusap Tangan ke Siku", tip: "[🚨 RUKUN WAJIB] Tepuk area debu baru, lalu usap dari punggung jari kanan sampai siku memakai tangan kiri. Begitupun sebaliknya." }
+        ],
+        quizzes: [
+          { q: "🏜️ Kasus 1: Saat sedang shalat menggunakan tayamum karena tidak ada air, tiba-tiba hujan lebat turun. Apa yang terjadi pada tayamummu?", a: "A. Tetap dilanjutkan sampai shalat selesai", b: "B. Tayamum otomatis BATAL karena air sudah ditemukan", c: "C. Shalat dihentikan lalu tidur siang", correct: "b" },
+          { q: "⏳ Kasus 2: Anggota tubuh apa saja yang wajib diusap saat kita melakukan tayamum?", a: "A. Hanya wajah dan kedua tangan sampai siku saja", b: "B. Wajah, tangan, rambut kepala, dan telinga", c: "C. Cukup telapak tangan kanan dan kaki saja", correct: "a" }
+        ]
+      },
+      najis: {
+        title: "Misi Detektif Najis",
+        avatar: "🕵️‍♂️",
+        prolog: "Awas! Ada cipratan kotoran misterius di sajadah ksatria. Waktunya melacak tingkat najisnya sebelum mulai shalat!",
+        madzhab: "📌 <b>Rujukan Madzhab Syafi'i:</b> Penting membedakan sifat najis 'Ainiyah (terlihat warna/bau/rasa) dan Hukmiyah (tidak terlihat tapi diyakini ada bekas ompol). Sucikan kain dengan mengalirkan air, bukan merendam kain ke air yang sedikit.",
+        actionsTitle: "Operasi Bersih Markas (Najis)",
+        actions: ["Memeriksa kesucian lantai kamar dan sajadah dari ompol adik", "Membersihkan bentuk fisik najis (bau/warna) sebelum disiram air", "Membantu mencuci pakaian yang terkena noda kotoran luar"],
+        steps: [
+          { label: "Langkah 1", title: "Deteksi Jenis Najis", tip: "[💡 PENGETAHUAN] Ada Najis Ringan (Mukhaffafah), Sedang (Mutawassithah), dan Najis Berat (Mukhalladhah)." },
+          { label: "Langkah 2", title: "Hilangkan Zat Najisnya", tip: "[🚨 CARA SAH] Kerik atau lap dulu bentuk fisiknya sampai bau pesing, warna kotoran, dan rasanya hilang sebelum disiram air!" },
+          { label: "Langkah 3", title: "Mensucikan Najis Ringan", tip: "[💡 CARA SAH] Air kencing bayi laki-laki kurang 2 tahun (hanya minum ASI) cukup dicipratkan air saja sampai basah. Praktis!" },
+          { label: "Langkah 4", title: "Mensucikan Najis Sedang", tip: "[🚨 CARA SAH] Air murni di atas bekas darah atau kotoran hewan sampai bau dan warnanya sirna total dari kain." },
+          { label: "Langkah 5", title: "Mensucikan Najis Berat", tip: "[🚨 CARA SAH] Jika terkena air liur anjing, wajib dicuci 7 kali menggunakan air bersih, dan salah satu basuhannya dicampur tanah asli." }
+        ],
+        quizzes: [
+          { q: "🕵️‍♂️ Kasus Detektif: Air kencing bayi laki-laki kurang dari 2 tahun yang belum makan apa-apa selain ASI dibersihkan dengan cara?", a: "A. Cukup memercikkan/mencipratkan air suci di atasnya", b: "B. Harus direndam detergen dan digosok sabun 7 kali", c: "C. Disapu saja pakai kemoceng sampai kering", correct: "a" },
+          { q: "💩 Kasus 2: Pakaian ksatria terkena darah atau kotoran ayam saat bermain. Termasuk golongan najis apakah itu?", a: "A. Najis Mukhaffafah (Ringan)", b: "B. Najis Mutawassithah (Sedang)", c: "C. Najis Mukhalladhah (Berat)", correct: "b" }
+        ]
+      },
+      shalat: {
+        title: "Gerakan Ksatria Shalat",
+        avatar: "🕌",
+        prolog: "Waktunya menghadap Allah! Yuk pastikan syarat sebelum shalat sudah lengkap agar gerbang rukun shalatmu terbuka kokoh!",
+        madzhab: "📌 <b>Rujukan Madzhab Syafi'i:</b> Rukun shalat berjumlah 13 perkara. Di antaranya wajib melafalkan Al-Fatihah dan Takbiratul Ihram secara bersuara (minimal didengar telinga sendiri) serta wajib Thuma'ninah di 4 tempat gerakan.",
+        actionsTitle: "Disiplin Tiang Agama (Shalat)",
+        actions: ["Merapikan barisan sarung/mukena dan sajadah sebelum takbir", "Membaca Al-Fatihah secara lisan (menggerakkan lidah & bibir)", "Menjaga posisi diam tenang (Tuma'ninah) saat ruku' dan sujud"],
+        steps: [
+          { label: "Langkah 1", title: "Cek Syarat Sah Sebelum Shalat", tip: "[🚨 WAJIB DIKUTI] Pastikan badan suci dari najis, menutup aurat secara rapi (pakai sarung/mukena), dan sudah masuk waktu adzan." },
+          { label: "Langkah 2", title: "Berdiri Tegak Menghadap Kiblat", tip: "[🚨 RUKUN WAJIB] Berdiri tegak lurus bagi yang mampu. Mata fokus menatap ke arah tempat sujud, jangan melirik mainan di depanmu!" },
+          { label: "Langkah 3", title: "Takbiratul Ihram & Niat", tip: "[🚨 RUKUN WAJIB] Angkat kedua tangan sejajar bahu/telinga sambil mengucap kalimat 'Allahu Akbar' dengan lisan bersuara lirih." },
+          { label: "Langkah 4", title: "Bersedekap & Baca Al-Fatihah", tip: "[🚨 RUKUN WAJIB] Membaca surat Al-Fatihah wajib digerakkan bibir dan lidahnya, tidak sah jika dibaca di dalam hati saja." },
+          { label: "Langkah 5", title: "Ruku' dengan Tuma'ninah", tip: "[🚨 RUKUN WAJIB] Punggung harus lurus rata seimbang seperti meja datar. Tuma'ninah artinya berhenti sejenak dengan tenang." },
+          { label: "Langkah 6", title: "Sujud Dua Kali Secara Khusyuk", tip: "[🚨 RUKUN WAJIB] 7 bagian tubuh wajib nempel lantai: Dahi & hidung, 2 telapak tangan, 2 lutut, dan ujung jari-jari kedua kaki." },
+          { label: "Langkah 7", title: "Tahiyyat Akhir & Salam", tip: "[🚨 RUKUN WAJIB] Membaca shalawat, lalu menengok ke kanan hingga pipi terlihat dari belakang, dilanjutkan menengok ke kiri." }
+        ],
+        quizzes: [
+          { q: "🕌 Kasus 1: Roni membaca surat Al-Fatihah di dalam hati tanpa menggerakkan bibir dan lidahnya sama sekali. Apakah shalat Roni sah?", a: "A. Tetap sah karena yang penting hafal jalurnya", b: "B. Sah asal Roni tidak mengantuk saat shalat", c: "C. Tidak sah, karena membaca Al-Fatihah adalah rukun lisan (harus diucapkan)", correct: "c" },
+          { q: "🛡️ Kasus 2: Apa arti dari istilah Tuma'ninah yang wajib ada di setiap ruku dan sujud?", a: "A. Berhenti sejenak dengan tenang dan tidak terburu-buru", b: "B. Membaca surat pendek secepat kilat", c: "C. Melompat tinggi setelah bangkit dari sujud", correct: "a" }
+        ]
+      },
+      puasa: {
+        title: "Misi Benteng Puasa",
+        avatar: "⛺",
+        prolog: "Kuatkan benteng pertahananmu! Tahan lapar, dahaga, dan emosi marah mulai dari terbit fajar subuh hingga maghrib.",
+        madzhab: "📌 <b>Rujukan Madzhab Syafi'i:</b> Niat puasa Ramadhan wajib diucapkan/dihadirkan di dalam hati pada malam hari (sebelum subuh). Memasukkan benda dengan sengaja ke lubang tubuh yang terbuka dapat membatalkan puasa.",
+        actionsTitle: "Pertahanan Perisai Diri (Puasa)",
+        actions: ["Bangun sahur tepat waktu (mengakhirkan sahur dekat subuh)", "Menahan diri dari amarah / tidak mengejek teman saat lapar", "Menyegerakan berbuka dengan air putih saat adzan Maghrib"],
+        steps: [
+          { label: "Langkah 1", title: "Pasang Niat Puasa di Malam Hari", tip: "[🚨 RUKUN WAJIB] Khusus puasa wajib Ramadhan, niatnya harus sudah terpasang di hati sebelum adzan subuh berkumandang." },
+          { label: "Langkah 2", title: "Makan Sahur Akhir Waktu", tip: "[✨ SUNNAH BONUS] Sunnah Rasulullah adalah mengakhirkan makan sahur mendekati waktu subuh agar tubuhmu bertenaga lebih lama." },
+          { label: "Langkah 3", title: "Menahan Lapar & Dahaga", tip: "[🚨 RUKUN WAJIB] Menjaga mulut dari kemasukan makanan, minuman, atau benda lain dengan sengaja." },
+          { label: "Langkah 4", title: "Mengaga Amalan Lisan", tip: "[✨ SUNNAH BONUS] Hindari berbohong, mengejek teman, atau marah-marah agar pahala puasamu tidak hangus (tersisa lapar saja)." },
+          { label: "Langkah 5", title: "Menyegerakan Berbuka", tip: "[✨ SUNNAH BONUS] Begitu adzan maghrib terdengar, batalkan puasa terlebih dahulu dengan minum air putih atau kurma manis." }
+        ],
+        quizzes: [
+          { q: "⛺ Kasus 1: Susi tidak sengaja minum segelas susu dingin karena benar-benar lupa sedang puasa. Apakah puasa Susi batal?", a: "A. Batal, Susi wajib menggantinya di hari lain", b: "B. Tidak batal, segera telan dan lanjutkan puasa karena itu rezeki orang lupa", c: "C. Batal, dan Susi harus mengulang puasanya tahun depan", correct: "b" },
+          { q: "🔥 Kasus 2: Berbohong, mencela, dan bertengkar saat berpuasa mengakibatkan...", a: "A. Puasanya otomatis batal dan wajib langsung makan nasi", b: "B. Puasanya tetap sah, tetapi pahalanya habis (hanya dapat lapar dan haus saja)", c: "C. Mendapatkan es krim gratis dari toko sebelah", correct: "b" }
+        ]
+      }
+    };
+
+    // Logika Navigasi Tab Utama
+    const tabs = document.querySelectorAll('.tab-trigger');
+    const panels = document.querySelectorAll('.panel-item');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(`panel-${tab.dataset.target}`).classList.add('active');
+      });
+    });
+
+    // Inisialisasi Konten Pertama Kali (Wudhu)
+    renderBukuSaku('wudhu');
+    renderKuisDinamis('wudhu');
+    renderAksiNyata('wudhu');
+
+    // Kontrol Navigasi Map Utama & Logika Alur
+    function triggerMissionClick(key) {
+      const nodeElement = document.getElementById(`node-${key}`);
+      
+      // PERBAIKAN 1: Cek apakah node terkunci murni dari class DOM
+      if (key !== 'wudhu' && (!nodeElement || nodeElement.classList.contains('locked'))) {
+        if (nodeElement) {
+          nodeElement.classList.add('shake-animation');
+          setTimeout(() => nodeElement.classList.remove('shake-animation'), 400);
+        }
+        triggerToast('🔒 <b>Misi Terkunci!</b> Selesaikan kuis dan pelajari misi sebelumnya terlebih dahulu!');
+        return;
+      }
+
+      const data = databaseMisi[key];
+      if (!data) return;
+
+      document.getElementById('storyHeaderTitle').textContent = "🔓 Gerbang Terbuka!";
+      document.getElementById('storyCharacterIcon').textContent = data.avatar;
+      document.getElementById('storyTextBubble').innerHTML = `<strong>${data.title}</strong><br><br>${data.prolog}`;
+      
+      const actionBtn = document.getElementById('storyActionBtn');
+      actionBtn.onclick = function() {
+        renderBukuSaku(key);
+        renderKuisDinamis(key);
+        renderAksiNyata(key); 
+        forceCloseStory();
+        document.getElementById('tabBukuBtn').click(); 
+        
+        // AMBIL XP SAAT INI
+        const xpSpan = document.getElementById('xpText');
+        let currentXp = parseInt(xpSpan.textContent);
+        
+        // Logika Buka Gembok & Sinkronisasi Level Kamar Fiqih
+        if (key === 'wudhu') {
+          unlockNextNode('tayamum');
+          xpSpan.textContent = (currentXp + 300) + " XP"; 
+          updateFakeProgress(40, 'Level 2: Penjelajah Gurun (Tayamum)');
+        } else if (key === 'tayamum') {
+          unlockNextNode('najis');
+          xpSpan.textContent = (currentXp + 300) + " XP";
+          updateFakeProgress(60, 'Level 3: Detektif Suci (Najis)');
+        } else if (key === 'najis') {
+          unlockNextNode('shalat');
+          xpSpan.textContent = (currentXp + 300) + " XP";
+          updateFakeProgress(80, 'Level 4: Ksatria Masjid (Shalat)');
+        } else if (key === 'shalat') {
+          unlockNextNode('puasa');
+          xpSpan.textContent = (currentXp + 300) + " XP";
+          updateFakeProgress(100, 'Level MAX: Pahlawan Taqwa (Puasa)');
+        } else if (key === 'puasa') {
+          // PERBAIKAN 2: Memberi feedback + tanda centang saat misi terakhir selesai
+          xpSpan.textContent = (currentXp + 300) + " XP";
+          const finalBadge = document.getElementById('badge-puasa');
+          if (finalBadge) finalBadge.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #10b981;"></i>';
+          triggerToast('🏆 <b>Selamat!</b> Kamu telah menyelesaikan seluruh rangkaian misi Fiqih Ibadah!');
+        }
+      };
+
+      document.getElementById('storyModalOverlay').classList.add('active');
+      document.getElementById('storyModalSheet').classList.add('active');
+    }
+
+    // Fungsi Gembok
+    function unlockNextNode(nextKey) {
+      const targetNode = document.getElementById(`node-${nextKey}`);
+      if (targetNode && targetNode.classList.contains('locked')) {
+        targetNode.classList.remove('locked');
+        targetNode.classList.add('unlocked');
+        
+        // PERBAIKAN 3: Mengubah ikon gembok induk saat kunci terbuka (bukan melahirkan ikon baru di luar)
+        const badge = document.getElementById(`badge-${nextKey}`);
+        if (badge) {
+          badge.innerHTML = '<i class="fa-solid fa-circle-play" style="color: var(--orange-main);"></i>';
+        }
+      }
+    }
+
+    // Mengisi Buku Saku & Keterangan Ilmiah Madzhab
+    function renderBukuSaku(key) {
+      const data = databaseMisi[key];
+      document.getElementById('bukuSakuTitle').textContent = ` Kitab Saku: ${data.title}`;
+      document.getElementById('madzhabInfoBox').innerHTML = data.madzhab;
+      
+      const container = document.getElementById('bukuSakuContentArea');
+      container.innerHTML = ""; 
+
+      data.steps.forEach(step => {
+        const cardHTML = `
+          <div class="image-step-card">
+            <div class="step-label">${step.label}</div>
+            <div class="step-heading">${step.title}</div>
+            <button class="btn-rahasia-sah" onclick="triggerToast('${escapeHtml(step.tip)}')">
+              ☝️ Rahasia Sah
+            </button>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', cardHTML);
+      });
+    }
+
+    // Mengisi Kuis
+    function renderKuisDinamis(key) {
+      const data = databaseMisi[key];
+      document.getElementById('quizHeadlineTitle').textContent = `Uji Tanding: ${data.title}`;
+      
+      const container = document.getElementById('quizDynamicArea');
+      container.innerHTML = ""; 
+
+      data.quizzes.forEach((quiz, index) => {
+        const quizBoxHTML = `
+          <div class="quiz-group-box">
+            <p class="quiz-title">${quiz.q}</p>
+            <div class="quiz-options-vertical">
+              <button class="quiz-option-btn" onclick="checkAnswer(this, 'a', '${quiz.correct}')">${quiz.a}</button>
+              <button class="quiz-option-btn" onclick="checkAnswer(this, 'b', '${quiz.correct}')">${quiz.b}</button>
+              <button class="quiz-option-btn" onclick="checkAnswer(this, 'c', '${quiz.correct}')">${quiz.c}</button>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', quizBoxHTML);
+      });
+    }
+
+    // Mengisi Checklist Misi Nyata SECARA INTERAKTIF (Bisa Dicentang Manual)
+    function renderAksiNyata(key) {
+      const data = databaseMisi[key];
+      document.getElementById('aksiNyataTitle').innerHTML = `<i class="fa-solid fa-square-check"></i> ${data.actionsTitle}`;
+      
+      const container = document.getElementById('aksiNyataDynamicArea');
+      container.innerHTML = "";
+
+      // Kembalikan tombol ke keadaan semula
+      const btnSelesai = document.getElementById('btnSelesai');
+      btnSelesai.textContent = 'Kirim Jurnal Amalan ke Orang Tua! 🚀';
+      btnSelesai.classList.remove('completed');
+
+      data.actions.forEach((actionText, index) => {
+        const actionRowHTML = `
+          <label class="checklist-row-interactive">
+            <span>${actionText}</span>
+            <input type="checkbox" id="check-action-${index}" onchange="handleCheckboxToggle()">
+          </label>
+        `;
+        container.insertAdjacentHTML('beforeend', actionRowHTML);
+      });
+    }
+
+    // Toast kecil pemberitahuan saat pahlawan mencentang checklist
+    function handleCheckboxToggle() {
+      triggerToast('✨ Bagus! Satu langkah lebih dekat menjadi ksatria taat.');
+    }
+
+    // Poin Validasi Kuis Instan
+    function checkAnswer(button, chosen, correct) {
+      const parentOptions = button.parentElement.querySelectorAll('.quiz-option-btn');
+      parentOptions.forEach(opt => opt.disabled = true);
+
+      if (chosen === correct) {
+        button.classList.add('correct');
+        triggerToast('🎉 <b>Luar Biasa Benar!</b> Pengetahuan fiqihmu semakin mantap. +50 XP!');
+        const xpSpan = document.getElementById('xpText');
+        let currentXp = parseInt(xpSpan.textContent);
+        xpSpan.textContent = (currentXp + 50) + " XP";
+      } else {
+        button.classList.add('wrong');
+        triggerToast('❌ <b>Aduh, Kurang Tepat!</b> Jangan menyerah, baca lagi tips Rahasia Sah di tab Buku Saku ya.');
+      }
+    }
+
+    function forceCloseStory() {
+      document.getElementById('storyModalOverlay').classList.remove('active');
+      document.getElementById('storyModalSheet').classList.remove('active');
+    }
+
+    function triggerToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      toast.innerHTML = msg;
+      toast.classList.add('active');
+      // PERBAIKAN 4: Penurunan durasi pemunculan pesan toast agar interaksi UI terasa lebih responsif dan gesit
+      setTimeout(() => toast.classList.remove('active'), 3000); 
+    }
+
+    function updateFakeProgress(percent, titleText) {
+      document.getElementById('mainProgress').style.width = percent + '%';
+      document.getElementById('progressPercent').textContent = percent + '%';
+      document.getElementById('progressTitle').textContent = titleText;
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/'/g, "\\'").replace(/"/g, '\\"');
+    }
+
+    // Tombol Kirim Amalan dengan Validasi Jujur
+    const btnSelesai = document.getElementById('btnSelesai');
+    if(btnSelesai) {
+      btnSelesai.addEventListener('click', () => {
+        const checkboxes = document.querySelectorAll('#aksiNyataDynamicArea input[type="checkbox"]');
+        const adaYangDicentang = Array.from(checkboxes).some(cb => cb.checked);
+
+        if (!adaYangDicentang) {
+          triggerToast('⚠️ <b>Ayo Jujur!</b> Centang dulu amalan yang sudah kamu lakukan hari ini sebelum mengirim ya.');
+          return;
+        }
+
+        btnSelesai.textContent = 'Semua Amalan Terkirim ke Orang Tua! 🚀';
+        btnSelesai.classList.add('completed');
+        triggerToast('👍 <b>Berhasil Terkirim!</b> Lembar jurnal pahlawan sudah dilaporkan langsung ke Ayah/Bunda.');
+      });
+    }
+  </script>
+</body>
+</html>

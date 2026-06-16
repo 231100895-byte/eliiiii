@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Akademi Sejarah – Sahabat Petualang SKI</title>
+  <meta name="theme-color" content="#c29c47" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght=400;600;700;800;900&family=Poppins:wght=500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      /* WARNA DISESUAIKAN PERSIS DENGAN KARTU SEJARAH DI image_8284d1.png */
+      --history-main: #c29c47;       /* Cokelat Khaki / Emas Pintu Masuk Sejarah */
+      --history-dark: #7c6123;       /* Cokelat Tua untuk teks gelap kontras */
+      --history-light: #dfc27d;      /* Aksen Emas Muda */
+      --history-soft: #f7f1e3;       /* Background lembut krem */
+      
+      --bg-app: #fcfbf9;
+      --card: #ffffff;
+      --muted: #71717a;
+      --shadow: 0 14px 30px rgba(124, 97, 35, 0.05);
+      --r-xl: 24px;
+      --r-lg: 18px;
+      --r-md: 14px;
+      --ff-display: 'Poppins', sans-serif;
+      --ff-body: 'Nunito', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100vh; background: #e2e8f0;
+      display: flex; justify-content: center; align-items: flex-start;
+      font-family: var(--ff-body); color: #27272a;
+    }
+
+    .app-container {
+      width: 100%; max-width: 375px; min-height: 100vh;
+      background: var(--bg-app); box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+      position: relative; overflow-x: hidden; display: flex; flex-direction: column;
+    }
+
+    /* Topbar Layout */
+    .topbar-minimal { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 10px; }
+    .btn-back-round {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; 
+      background: #ffffff; color: var(--history-main); font-size: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      transition: transform .2s ease; text-decoration: none;
+    }
+    .btn-back-round:active { transform: scale(.94); }
+    
+    .xp-badge-pill {
+      display: flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
+      background: #ffffff; color: var(--history-dark); font-size: 13px; font-weight: 800; border: 2px solid var(--history-main);
+    }
+    .xp-badge-pill i { color: var(--history-main); font-size: 14px; }
+
+    /* Progress Section */
+    .progress-section { padding: 8px 16px 14px; }
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: #e4e4e7; }
+    .progress-fill { height: 100%; width: 20%; border-radius: 999px; background: var(--history-main); transition: width 0.5s ease; }
+    .progress-title-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--ff-display); font-size: 13px; font-weight: 700; color: #27272a; margin-bottom: 6px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      margin: 0 16px 16px; border-radius: var(--r-xl); padding: 20px 16px;
+      background: linear-gradient(135deg, var(--history-main) 0%, var(--history-light) 100%);
+      color: #ffffff; position: relative; overflow: hidden; box-shadow: 0 10px 24px rgba(194, 156, 71, 0.2);
+    }
+    .hero-label { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; opacity: 0.9; font-weight: 700; }
+    .hero-title { font-family: var(--ff-display); font-size: 18px; font-weight: 800; margin-top: 2px; line-height: 1.25; }
+
+    /* Navigasi Tab Utama */
+    .tab-nav-container { margin: 0 16px 12px; }
+    .tab-flex { display: flex; gap: 6px; }
+    .tab-trigger {
+      flex: 1; padding: 10px 2px; border-radius: 12px; font-size: 11px; font-weight: 800;
+      background: #ffffff; color: var(--muted); text-align: center; border: 1px solid rgba(0,0,0,0.03);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.01); transition: all .2s; cursor: pointer;
+    }
+    .tab-trigger.active { background: var(--history-main); color: #ffffff; box-shadow: 0 6px 14px rgba(194, 156, 71, 0.25); }
+
+    /* Panels Layout */
+    .main-content-panels { margin: 0 16px 20px; flex: 1; }
+    .panel-item { display: none; }
+    .panel-item.active { display: block; animation: smoothReveal 0.3s ease; }
+
+    /* Kartu Wadah */
+    .content-box-card {
+      background: #ffffff; border-radius: var(--r-xl); padding: 16px;
+      box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.01); margin-bottom: 16px;
+    }
+    .card-headline {
+      font-family: var(--ff-display); font-size: 14px; font-weight: 800;
+      color: var(--history-dark); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-headline div { display: flex; align-items: center; gap: 8px; }
+
+    /* List Node Map Misi Game */
+    .timeline-stack { display: flex; flex-direction: column; gap: 12px; }
+    
+    .clickable-mission-node {
+      display: flex; align-items: center; gap: 14px; background: #fafafa; padding: 14px; border-radius: 16px;
+      border: 2px solid #f4f4f5; cursor: pointer; transition: all 0.2s ease; position: relative;
+    }
+    .clickable-mission-node:hover { transform: translateY(-2px); background: var(--history-soft); border-color: var(--history-light); }
+    .clickable-mission-node.shake-animation { animation: shakeEffect 0.4s ease; }
+
+    .node-num {
+      width: 36px; height: 36px; border-radius: 50%; background: #e4e4e7; color: #71717a;
+      display: grid; place-items: center; font-weight: 900; font-size: 14px; flex-shrink: 0; transition: all 0.3s;
+    }
+    .clickable-mission-node.unlocked .node-num { background: var(--history-main); color: #ffffff; }
+
+    .node-text { flex: 1; }
+    .node-text h4 { font-family: var(--ff-display); font-size: 13px; font-weight: 800; color: #52525b; display: flex; align-items: center; justify-content: space-between; }
+    .clickable-mission-node.unlocked .node-text h4 { color: #27272a; }
+    .node-text p { font-size: 11.5px; color: #a1a1aa; margin-top: 2px; line-height: 1.35; }
+    .clickable-mission-node.unlocked .node-text p { color: var(--muted); }
+
+    .lock-badge { font-size: 14px; color: #a1a1aa; }
+
+    /* DESIGN MODAL LAYER STORY */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(24, 24, 27, 0.6); z-index: 999; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease; display: flex; justify-content: center; align-items: flex-end;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+    .modal-sheet-content {
+      width: 100%; max-width: 375px; max-height: 75%; background: #ffffff;
+      border-top-left-radius: var(--r-xl); border-top-right-radius: var(--r-xl);
+      transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; flex-direction: column; box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+    }
+    .modal-sheet-content.active { transform: translateY(0); }
+
+    .modal-header {
+      padding: 18px 16px; background: #ffffff; border-top-left-radius: var(--r-xl); border-top-right-radius: var(--r-xl);
+      display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e4e4e7;
+    }
+    .modal-header h3 { font-family: var(--ff-display); font-size: 15px; font-weight: 800; color: #27272a; }
+    
+    .btn-close-modal {
+      background: #f4f4f5; border: none; width: 34px; height: 34px; border-radius: 50%;
+      cursor: pointer; color: #71717a; font-size: 14px; display: grid; place-items: center;
+    }
+
+    .modal-body-story { padding: 20px 16px; overflow-y: auto; text-align: center; }
+    .story-avatar { width: 70px; height: 70px; background: var(--history-soft); border-radius: 50%; display: grid; place-items: center; margin: 0 auto 12px; font-size: 32px; }
+    .story-bubble { background: #fafafa; border-radius: 16px; padding: 14px; font-size: 13px; color: #3f3f46; line-height: 1.5; font-weight: 600; margin-bottom: 18px; border: 1px dashed var(--history-light); }
+    
+    .btn-go-materi {
+      width: 100%; padding: 12px; border-radius: 16px; font-size: 13px; font-weight: 800;
+      color: #ffffff; background: var(--history-main); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    /* BUKU SAKU TIMELINE LENGKAP */
+    .book-scroll-container { display: flex; flex-direction: column; gap: 16px; position: relative; padding-left: 16px; }
+    .book-scroll-container::before {
+      content: ''; position: absolute; top: 10px; left: 14px; bottom: 10px; width: 4px;
+      background: var(--history-main); border-radius: 2px;
+    }
+    .image-step-card {
+      background: #ffffff; border-radius: 16px; padding: 14px 14px 14px 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01); position: relative; border: 1px solid #e4e4e7;
+    }
+    .image-step-card::before {
+      content: ''; position: absolute; left: -7px; top: 18px; width: 10px; height: 10px;
+      border-radius: 50%; background: #ffffff; border: 3px solid var(--history-main); box-shadow: 0 0 0 4px #ffffff;
+    }
+    .step-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--history-main); }
+    .step-heading { font-family: var(--ff-display); font-size: 14px; font-weight: 800; color: #27272a; margin: 2px 0; }
+    .step-details { font-size: 12px; color: #52525b; line-height: 1.4; margin-top: 4px; }
+    
+    .btn-rahasia-sah {
+      display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px;
+      background: var(--history-soft); color: var(--history-dark); border-radius: 99px; font-size: 10.5px; font-weight: 800; border: none; cursor: pointer; margin-top: 6px;
+    }
+    
+    .madzhab-note-box {
+      margin-top: 10px; padding: 12px; background: #fafafa; border-left: 4px solid var(--history-main);
+      border-radius: 8px; font-size: 11px; color: #52525b; line-height: 1.4;
+    }
+
+    /* KUIS ARENA DINAMIS 3 OPSI */
+    .quiz-container-stack { display: flex; flex-direction: column; gap: 16px; }
+    .quiz-group-box { background: #fafafa; padding: 14px; border-radius: 16px; border: 1px solid #e4e4e7; margin-bottom: 10px; }
+    .quiz-title { font-size: 12.5px; font-weight: 800; margin-bottom: 10px; color: #3f3f46; line-height: 1.4; }
+    .quiz-options-vertical { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-option-btn {
+      width: 100%; text-align: left; padding: 12px; border-radius: 12px;
+      border: 1px solid #e4e4e7; background: #ffffff; font-size: 12px; color: #27272a; cursor: pointer;
+      transition: all 0.2s ease; font-weight: 600;
+    }
+    .quiz-option-btn.correct { background: #fdfbeb; border-color: var(--history-light); color: var(--history-dark); font-weight: 800; }
+    .quiz-option-btn.wrong { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+
+    /* Checklist Misi Nyata */
+    .checklist-container-stack { display: flex; flex-direction: column; gap: 8px; }
+    .checklist-row-interactive {
+      display: flex; align-items: center; justify-content: space-between; padding: 12px 14px;
+      background: var(--history-soft); border-radius: 12px; font-size: 12px; font-weight: 700; color: var(--history-dark);
+      cursor: pointer;
+    }
+    .checklist-row-interactive input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--history-main); cursor: pointer;
+    }
+    .btn-submit-action {
+      width: 100%; padding: 12px; border-radius: 16px; font-size: 13px; height: 48px; font-weight: 800;
+      color: #ffffff; background: var(--history-main); border: none; cursor: pointer; margin-top: 10px;
+    }
+
+    /* Toast Custom */
+    .toast-pop {
+      position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%);
+      background: #18181b; color: #ffffff; padding: 12px 20px; border-radius: 16px;
+      font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 2000; width: 90%; max-width: 340px; text-align: left;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); line-height: 1.4;
+    }
+    .toast-pop.active { opacity: 1; }
+
+    /* Style Tambahan untuk Tombol Fitur Rahasia Dosen */
+    .btn-dosen-trigger {
+      display: block; width: 100%; padding: 10px; margin-top: 15px; border-radius: 12px;
+      background: var(--history-soft); color: var(--history-dark); font-size: 11px; font-weight: 700;
+      border: 1px dashed var(--history-light); cursor: pointer; text-align: center;
+    }
+    .box-materi-dosen {
+      display: none; margin-top: 10px; padding: 14px; background: #fffdf5; 
+      border-left: 4px solid var(--history-main); border-radius: 8px; font-size: 11.5px; color: var(--history-dark); line-height: 1.5;
+    }
+
+    @-webkit-keyframes shakeEffect {
+      0%, 100% { -webkit-transform: translateX(0); transform: translateX(0); }
+      20%, 60% { -webkit-transform: translateX(-6px); transform: translateX(-6px); }
+      40%, 80% { -webkit-transform: translateX(6px); transform: translateX(6px); }
+    }
+    @keyframes shakeEffect {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    @keyframes smoothReveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="topbar-minimal">
+      <a href="index.html" class="btn-back-round"><i class="fa-solid fa-chevron-left"></i></a>
+      <div class="xp-badge-pill"><i class="fa-solid fa-star"></i> <span id="xpText">0 XP</span></div>
+    </header>
+
+    <section class="progress-section">
+      <div class="progress-title-row"><span id="progressTitle">Misi 1: Kegelapan Jahiliyah</span><span id="progressPercent">20%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="mainProgress"></div></div>
+    </section>
+
+    <section class="hero-banner">
+      <div class="hero-label">Akademi Sejarah Islam Virtual</div>
+      <h1 class="hero-title">Penjelajah Garis Waktu SKI</h1>
+    </section>
+
+    <!-- NAVIGASI TAB UTAMA -->
+    <nav class="tab-nav-container">
+      <div class="tab-flex">
+        <button class="tab-trigger active" data-target="map" id="tabMapBtn">🗺️ Peta</button>
+        <button class="tab-trigger" data-target="buku" id="tabBukuBtn">📖 Kronologi</button>
+        <button class="tab-trigger" data-target="tantangan" id="tabKuisBtn">🎬 Evaluasi</button>
+        <button class="tab-trigger" data-target="aksi" id="tabAksiBtn">🚀 Keteladan</button>
+      </div>
+    </nav>
+
+    <!-- AREA KONTEN AKTIF -->
+    <main class="main-content-panels">
+      
+      <!-- TAB 1: PETA JALUR MAP MISI SKI -->
+      <article class="panel-item active" id="panel-map">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div><i class="fa-solid fa-route" style="color:var(--history-main);"></i> 5 Pos Garis Waktu Sejarah</div></h2>
+          
+          <div class="timeline-stack">
+            <!-- MISI 1 -->
+            <div class="clickable-mission-node unlocked" onclick="triggerMissionClick('jahiliyah')">
+              <div class="node-num">1</div>
+              <div class="node-text">
+                <h4>Misi 1: Fajar di Jazirah Arab</h4>
+                <p>Mengenal kondisi sosial, moral, dan adat masyarakat Jahiliyah sebelum Islam.</p>
+              </div>
+              <div class="lock-badge" id="badge-jahiliyah"><i class="fa-solid fa-circle-play" style="color: var(--history-main);"></i></div>
+            </div>
+
+            <!-- MISI 2 -->
+            <div id="node-dakwah" class="clickable-mission-node locked" onclick="triggerMissionClick('dakwah')">
+              <div class="node-num">2</div>
+              <div class="node-text">
+                <h4>Misi 2: Cahaya di Atas Bukit Khauf</h4>
+                <p>Kisah turunnya wahyu pertama di Gua Hira dan strategi dakwah sembunyi-sembunyi.</p>
+              </div>
+              <div class="lock-badge" id="badge-dakwah"><i class="fa-solid fa-lock"></i></div>
+            </div>
+
+            <!-- MISI 3 -->
+            <div id="node-hijrah" class="clickable-mission-node locked" onclick="triggerMissionClick('hijrah')">
+              <div class="node-num">3</div>
+              <div class="node-text">
+                <h4>Misi 3: Eksodus Agung ke Yatsrib</h4>
+                <p>Perjalanan hijrah penuh risiko dan rahasia membangun Kota Madinah yang damai.</p>
+              </div>
+              <div class="lock-badge" id="badge-hijrah"><i class="fa-solid fa-lock"></i></div>
+            </div>
+
+            <!-- MISI 4 -->
+            <div id="node-fathu" class="clickable-mission-node locked" onclick="triggerMissionClick('fathu')">
+              <div class="node-num">4</div>
+              <div class="node-text">
+                <h4>Misi 4: Kemenangan Tanpa Darah</h4>
+                <p>Peristiwa Fathu Makkah, keteladanan pemaafan massal, dan pembersihan berhala Ka'bah.</p>
+              </div>
+              <div class="lock-badge" id="badge-fathu"><i class="fa-solid fa-lock"></i></div>
+            </div>
+
+            <!-- MISI 5 -->
+            <div id="node-khulafaur" class="clickable-mission-node locked" onclick="triggerMissionClick('khulafaur')">
+              <div class="node-num">5</div>
+              <div class="node-text">
+                <h4>Misi 5: Penerus Estafet Peradaban</h4>
+                <p>Meneladani kepemimpinan Khulafaur Rasyidin yang adil dan bijaksana.</p>
+              </div>
+              <div class="lock-badge" id="badge-khulafaur"><i class="fa-solid fa-lock"></i></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TAB 2: PUSAT BUKU SAKU KRONOLOGI -->
+      <article class="panel-item" id="panel-buku">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div id="bukuSakuTitle"> Lembar Kronologi Sejarah</div></h2>
+          <div class="book-scroll-container" id="bukuSakuContentArea">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+          <div class="madzhab-note-box" id="madzhabInfoBox">
+            Fakta Inti Kronologi Sejarah.
+          </div>
+          
+          <!-- Tombol Analisis Historiografi Khusus Dosen -->
+          <button class="btn-dosen-trigger" onclick="toggleMateriDosen()">
+            <i class="fa-solid fa-graduation-cap"></i> Klik untuk Analisis Historiografi & Pedagogis (Khusus Dosen) 💡
+          </button>
+          <div class="box-materi-dosen" id="materiDosenBox">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+      </article>
+
+      <!-- TAB 3: TANTANGAN ARENA EVALUASI KUIS -->
+      <article class="panel-item" id="panel-tantangan">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div><i class="fa-solid fa-scroll"></i> <span id="quizHeadlineTitle">Evaluasi SKI</span></div></h2>
+          <div class="quiz-container-stack" id="quizDynamicArea">
+            <!-- Soal kuis dimuat dinamis -->
+          </div>
+        </div>
+      </article>
+
+      <!-- TAB 4: JURNAL KETELADANAN KARAKTER -->
+      <article class="panel-item" id="panel-aksi">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div id="aksiNyataTitle"> Jurnal Adopsi Karakter Tokoh</div></h2>
+          <p style="font-size: 11px; color: #71717a; margin-bottom: 12px;">Wujudkan keteladan moral dari tokoh sejarah yang kamu pelajari hari ini:</p>
+          <div class="checklist-container-stack" id="aksiNyataDynamicArea">
+            <!-- Diisi otomatis dengan Checkbox Interaktif -->
+          </div>
+          <button class="btn-submit-action" id="btnSelesai">Validasi Karakter & Klaim XP! 🚀</button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- FIXED MODAL LAYER -->
+    <div class="modal-overlay" id="storyStoryModalOverlay" onclick="forceCloseStory()">
+      <div class="modal-sheet-content" id="storyModalSheet" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <h3 id="storyHeaderTitle">Garis Waktu Terbuka</h3>
+          <button class="btn-close-modal" onclick="forceCloseStory()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body-story">
+          <div class="story-avatar" id="storyCharacterIcon">⏳</div>
+          <div class="story-bubble" id="storyTextBubble">Prolog Sejarah...</div>
+          <button class="btn-go-materi" id="storyActionBtn">
+            <span>Buka Lembar Catatan Sejarah 📖</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast-pop" id="toastNotification">Sukses!</div>
+
+  <script>
+    // DATABASE DATA SEJARAH (SKI): 5 Misi, 3 Kuis per level, dan Analisis Historiografi untuk Dosen
+    const databaseMisi = {
+      jahiliyah: {
+        title: "Misi 1: Fajar di Jazirah Arab",
+        avatar: "🏜️",
+        prolog: "Selamat datang sejarawan muda! Kita melompat mundur ke abad ke-6 Masehi. Keadaan jazirah Arab saat itu dikenal sebagai zaman Jahiliyah (kebodohan). Bukan karena bodoh otaknya, melainkan karena rusaknya moral mereka: menyembah berhala, memuja klan, dan mengubur bayi perempuan hidup-hidup.",
+        madzhab: "📌 <b>Fakta Penting:</b> Di tengah kegelapan moral tersebut, suku Quraisy tetap dikenal memiliki keahlian berdagang yang sangat hebat dan sastra bahasa Arab yang sangat tinggi.",
+        
+        detailMateri: "<b>Analisis Historiografi Pra-Islam:</b><br>Kondisi sosiokultural Jazirah Arab pra-Islam dianalisis melalui pendekatan sinkretisme religius dan sistem kesukuan (<i>'ashabiyah</i>) yang ekstrem. Karakteristik moralitas Jahiliyah bukan merujuk pada buta huruf intelektual, melainkan kebebalan etis (<i>moral decadence</i>).<br><br><b>Pedagogi Kritis:</b> Pendekatan ini melatih siswa melakukan dekonstruksi sejarah masa lalu agar dapat membandingkan dampak hukum tatanan sosial tanpa bimbingan wahyu ilahi.",
+        
+        actionsTitle: "Keteladan Anti-Jahiliyah",
+        actions: [
+          "Menjauhkan diri dari kebiasaan mengejek atau mengelompokkan teman (Geng-gengan)",
+          "Menghormati hak saudara perempuan atau teman perempuan di kelas"
+        ],
+        steps: [
+          { label: "Kondisi Sosial", title: "Sistem Kesukuan Fanatik", details: "Masyarakat Arab sangat mengutamakan klan kelompoknya sendiri. Jika satu anggota klan bersalah, seluruh klan membela secara buta tanpa peduli keadilan." },
+          { label: "Kerusakan Moral", title: "Tradisi Menyimpang Jahiliyah", details: "Menyembah patung berhala di sekitar Ka'bah, berjudi, meminum khamr, dan menganggap kelahiran anak perempuan sebagai aib keluarga." }
+        ],
+        quizzes: [
+          { q: "Masyarakat Jazirah Arab sebelum datangnya agama Islam disebut masyarakat Jahiliyah yang artinya...", a: "A. Zaman kemajuan teknologi", b: "B. Zaman kebodohan atau kegelapan moral", c: "C. Zaman kebebasan membaca", correct: "b" },
+          { q: "Manakah di bawah ini yang merupakan kebiasaan buruk moral masyarakat Arab Jahiliyah?", a: "A. Rajin menulis buku sejarah", b: "B. Menyembah ratusan berhala dan mengubur bayi perempuan hidup-hidup", c: "C. Membangun sekolah untuk anak-anak miskin", correct: "b" },
+          { q: "Meskipun moralnya rusak, masyarakat Quraisy pra-Islam memiliki keahlian yang sangat menonjol dalam bidang...", a: "A. Perdagangan dan seni sastra puisi", b: "B. Pembuatan kapal laut raksasa", c: "C. Pertanian padi sawah modern", correct: "a" }
+        ]
+      },
+      dakwah: {
+        title: "Misi 2: Cahaya di Atas Bukit Khauf",
+        avatar: "⛰️",
+        prolog: "Saat berusia 40 tahun, Nabi Muhammad SAW menerima wahyu pertama (Surah Al-'Alaq 1-5) melalui Malaikat Jibril di Gua Hira. Ini adalah tanda mulainya masa kenabian. Tugas dakwah dimulai, diawali secara rahasia (Sirriyah) untuk keselamatan pengikut awal (Assabiqunal Awwalun).",
+        madzhab: "📌 <b>Fakta Penting:</b> Rumah Arqam bin Abil Arqam dijadikan sebagai pusat markas rahasia pertama untuk mengajarkan dasar Islam terlepas dari ancaman kaum kafir.",
+        
+        detailMateri: "<b>Analisis Strategi Perubahan Sosial:</b><br>Fase dakwah Makkah dipilah menjadi <i>Sirriyah</i> (klandestin) dan <i>Jahriyah</i> (terbuka). Pilihan strategi <i>Sirriyah</i> di rumah Arqam bin Abil Arqam merupakan prototipe pergerakan kaderisasi ideologis yang efisien guna meminimalisir represi dini dari otoritas oligarki Quraisy.<br><br><b>Metode Pembelajaran:</b> Mengajarkan siswa pentingnya kalkulasi taktis, kesabaran, dan perencanaan matang dalam melakukan misi kebaikan.",
+        
+        actionsTitle: "Keteladan Keteguhan Hati",
+        actions: [
+          "Belajar secara tekun dan konsisten meskipun suasana sekitar berisik atau kurang mendukung",
+          "Berani berkata jujur (Al-Amin) dalam kehidupan sehari-hari di rumah"
+        ],
+        steps: [
+          { label: "Wahyu Pertama", title: "Malam Perubahan Peradaban", details: "Surah Al-'Alaq ayat 1-5 turun sebagai perintah untuk membaca (Iqra'). Menandakan Islam sangat menjunjung tinggi ilmu pengetahuan." },
+          { label: "Kader Awal", title: "Assabiqunal Awwalun", details: "Orang-orang pertama yang memeluk Islam antara lain Khadijah (istri Nabi), Abu Bakar (sahabat), Ali bin Abi Thalib (pemuda), dan Zaid bin Haritsah." }
+        ],
+        quizzes: [
+          { q: "Di manakah tempat Nabi Muhammad SAW menerima wahyu pertama kali dari Allah melalui Malaikat Jibril?", a: "A. Di tengah pasar Makkah", b: "B. Di dalam Gua Hira", c: "C. Di atas kapal laut", correct: "b" },
+          { q: "Apakah perintah utama yang terkandung dalam wahyu pertama (Surah Al-'Alaq ayat 1-5)?", a: "A. Perintah untuk berperang", b: "B. Perintah untuk membaca (belajar ilmu)", c: "C. Perintah untuk membuat bangunan besar", correct: "b" },
+          { q: "Siapakah wanita mulia sekaligus istri Rasulullah yang menjadi orang pertama mempercayai dakwah beliau?", a: "A. Siti Aisyah", b: "B. Sayyidah Khadijah", c: "C. Ummu Kulsum", correct: "b" }
+        ]
+      },
+      hijrah: {
+        title: "Misi 3: Eksodus Agung ke Yatsrib",
+        avatar: "🐪",
+        prolog: "Tekanan kaum kafir Quraisy semakin kejam. Rasulullah memrintahkan umat Islam untuk melakukan perpindahan besar (Hijrah) ke Yatsrib yang nantinya berganti nama menjadi Madinah. Peristiwa ini sangat penting karena menjadi awal mula penanggalan Kalender Hijriah.",
+        madzhab: "📌 <b>Fakta Penting:</b> Rasulullah mempersaudarakan kaum pendatang dari Makkah (Muhajirin) dengan kaum pribumi Madinah yang membantu (Ansar).",
+        
+        detailMateri: "<b>Analisis Resolusi Konflik Sosiopolitik:</b><br>Hijrah ke Yatsrib bukan sekadar pelarian fisik, melainkan migrasi geopolitik terencana. Piagam Madinah (<i>Mitshaq al-Madinah</i>) yang lahir pasca-hijrah dinilai oleh sejarawan modern sebagai konstitusi tertulis pertama di dunia yang mengakomodasi pluralitas agama dan suku.<br><br><b>Pesan Moral:</b> Menanamkan nilai toleransi, persatuan, dan manajemen rekonsiliasi sosial dalam keberagaman.",
+        
+        actionsTitle: "Keteladan Solidaritas Ansar",
+        actions: [
+          "Membantu dan berbagi makanan atau alat tulis kepada teman yang membutuhkan di sekolah",
+          "Menjaga kerukunan dan kedamaian lingkungan rumah tanpa membeda-bedakan latar belakang"
+        ],
+        steps: [
+          { label: "Taktik Rahasia", title: "Gua Tsur dan Pemuda Berani", details: "Ali bin Abi Thalib tidur di ranjang Nabi untuk mengecoh pembunuh, sementara Nabi and Abu Bakar bersembunyi di Gua Tsur dibantu rute penunjuk jalan non-muslim." },
+          { label: "Persaudaraan Abadi", title: "Kombinasi Muhajirin & Ansar", details: "Kaum Muhajirin yang kehilangan harta di Makkah ditolong dengan tulus oleh Kaum Ansar, menciptakan ikatan masyarakat baru yang solid." }
+        ],
+        quizzes: [
+          { q: "Peristiwa perpindahan kaum muslimin dari kota Makkah ke kota Madinah disebut...", a: "A. Haji Wada'", b: "B. Hijrah", c: "C. Fathu Makkah", correct: "b" },
+          { q: "Apakah sebutan bagi penduduk asli Madinah yang menerima dan menolong kaum muslimin pendatang?", a: "A. Kaum Muhajirin", b: "B. Kaum Ansar", c: "C. Kaum Quraisy", correct: "b" },
+          { q: "Penentuan awal mula kalender Islam (Tahun Hijriah) dihitung berdasarkan momentum sejarah...", a: "A. Tahun kelahiran Nabi Muhammad SAW", b: "B. Peristiwa hijrahnya Rasulullah ke Madinah", c: "C. Tahun terjadinya perang Badar", correct: "b" }
+        ]
+      },
+      fathu: {
+        title: "Misi 4: Kemenangan Tanpa Darah",
+        avatar: "🏳️",
+        prolog: "Tahun ke-8 Hijriah, Rasulullah kembali ke kota Makkah dengan membawa 10.000 pasukan. Peristiwa ini disebut Fathu Makkah (Pembebasan Kota Makkah). Tanpa ada pertumpahan darah, Nabi justru memaafkan semua musuh lama yang pernah menyakitinya.",
+        madzhab: "📌 <b>Fakta Penting:</b> Rasulullah menghancurkan 360 berhala di sekeliling Ka'bah sambil membacakan ayat 'Yang benar telah datang dan yang batil telah sirna'.",
+        
+        detailMateri: "<b>Kajian Diplomasi Pax Islamica:</b><br>Fathu Makkah adalah puncak kejeniusan militer dan diplomasi kemanusiaan Rasulullah. Keputusan untuk menerapkan amnestasi massal (<i>general amnesty</i>) kepada tokoh seperti Abu Sufyan membuktikan bahwa orientasi utama penaklukan Islam adalah penaklukan hati, bukan teritorial atau pembalasan dendam.<br><br><b>Penerapan Karakter:</b> Mencontohkan resolusi konflik pasca-perang terbaik dengan membuang ego dendam pribadi demi kemaslahatan umum.",
+        
+        actionsTitle: "Keteladan Pemaaf Agung",
+        actions: [
+          "Memaafkan kesalahan teman yang tidak sengaja merusak atau menghilangkan barang kita",
+          "Tidak mengungkit-ungkit lagi kesalahan masa lalu orang lain yang sudah minta maaf"
+        ],
+        steps: [
+          { label: "Masuk Kota", title: "Merunduk Tanda Tawadhu", details: "Rasulullah masuk ke kota Makkah dengan menundukkan kepala di atas untanya, tidak menunjukkan kesombongan penakluk sama sekali." },
+          { label: "Amnesti Umum", title: "Kalian Semua Bebas!", details: "Nabi bersabda kepada penduduk Makkah: 'Pergilah, kalian semua merdeka dan dimaafkan'. Hal ini membuat ribuan orang masuk Islam dengan sukarela." }
+        ],
+        quizzes: [
+          { q: "Apakah yang dimaksud dengan peristiwa sejarah 'Fathu Makkah'?", a: "A. Perang besar yang menghancurkan Makkah", b: "B. Peristiwa pembebasan kota Makkah secara damai tanpa pertumpahan darah", c: "C. Perpindahan pusat perdagangan ke Madinah", correct: "b" },
+          { q: "Bagaimana sikap Rasulullah SAW terhadap para mantan musuh yang dahulu menyiksa umat Islam saat Fathu Makkah terjadi?", a: "A. Memenjarakan mereka semua", b: "B. Memaafkan mereka secara massal dan membebaskannya", c: "C. Mengusir mereka keluar dari jazirah Arab", correct: "b" },
+          { q: "Berapakah jumlah pasukan muslim yang mendampingi Rasulullah dalam aksi damai pembebasan kota Makkah?", a: "A. 100 orang pasukan saja", b: "B. 10.000 orang pasukan", c: "C. 1.000.000 orang pasukan", correct: "b" }
+        ]
+      },
+      khulafaur: {
+        title: "Misi 5: Penerus Estafet Peradaban",
+        avatar: "👑",
+        prolog: "Setelah Rasulullah wafat, kepemimpinan umat Islam dilanjutkan oleh empat sahabat terbaik yang disebut Khulafaur Rasyidin (pemimpin yang diberi petunjuk): Abu Bakar Al-Shiddiq, Umar bin Khattab, Utsman bin Affan, dan Ali bin Abi Thalib.",
+        madzhab: "📌 <b>Fakta Penting:</b> Di masa para Khalifah inilah Al-Qur'an mulai dikumpulkan menjadi satu mushaf buku (kodifikasi) agar tidak hilang dan bisa kita baca hari ini.",
+        
+        detailMateri: "<b>Analisis Suksesi Kebijakan Publik Islam:</b><br>Fase Khulafaur Rasyidin menganalisis transformasi struktur kepemimpinan dari sentralisasi nubuwah ke desentralisasi administratif (birokrasi formal masa Umar, kodifikasi teks orisinil Al-Qur'an masa Abu Bakar dan Utsman, serta stabilitas internal masa Ali).<br><br><b>Nilai Akhir:</b> Memperlihatkan variasi gaya kepemimpinan (*leadership styles*) yang semuanya tetap setia berpegang teguh pada prinsip keadilan sosial tertinggi.",
+        
+        actionsTitle: "Keteladan Pemimpin Adil",
+        actions: [
+          "Bertindak adil dan jujur saat ditunjuk menjadi ketua kelas atau kelompok belajar",
+          "Menjaga dan merawat mushaf Al-Qur'an di rumah sebagai bentuk terima kasih atas jasa sahabat"
+        ],
+        steps: [
+          { label: "Empat Pilar", title: "Karakter Spesifik Khulafaur", details: "Abu Bakar yang tegas lembut, Umar yang berani menegakkan keadilan, Utsman yang dermawan santun, dan Ali yang cerdas berwawasan luas." },
+          { label: "Kodifikasi Teks", title: "Penyelamatan Al-Qur'an", details: "Zaid bin Tsabit ditunjuk memimpin proyek pengumpulan ayat-ayat Al-Qur'an dari pelepah kurma dan hafalan sahabat menjadi mushaf tunggal yang rapi." }
+        ],
+        quizzes: [
+          { q: "Siapakah nama khalifah pertama dari deretan Khulafaur Rasyidin yang menggantikan kepemimpinan pemerintahan Islam?", a: "A. Umar bin Khattab", b: "B. Abu Bakar Al-Shiddiq", c: "C. Utsman bin Affan", correct: "b" },
+          { q: "Gelar 'Khulafaur Rasyidin' memiliki arti penting sosiologis yaitu...", a: "A. Para penguasa dunia", b: "B. Pemimpin yang mendapat petunjuk yang lurus", c: "C. Jenderal perang yang tak terkalahkan", correct: "b" },
+          { q: "Jasa besar peradaban dari Khalifah Utsman bin Affan yang dampaknya kita rasakan hingga hari ini adalah...", a: "A. Membuat mata uang dari emas murni pertama", b: "B. Pembukuan dan penyagaman mushaf Al-Qur'an (Mushaf Usmani)", c: "C. Membangun menara jam raksasa", correct: "b" }
+        ]
+      }
+    };
+
+    // Logika Tab Navigasi Atas
+    const tabs = document.querySelectorAll('.tab-trigger');
+    const panels = document.querySelectorAll('.panel-item');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(`panel-${tab.dataset.target}`).classList.add('active');
+      });
+    });
+
+    // Inisialisasi awal aplikasi SKI
+    renderBukuSaku('jahiliyah');
+    renderKuisDinamis('jahiliyah');
+    renderAksiNyata('jahiliyah');
+
+    // Pengaturan Pemicu klik pada Peta Garis Waktu SKI
+    function triggerMissionClick(key) {
+      const nodeElement = document.getElementById(`node-${key}`);
+      
+      if (key !== 'jahiliyah' && (!nodeElement || nodeElement.classList.contains('locked'))) {
+        if (nodeElement) {
+          nodeElement.classList.add('shake-animation');
+          setTimeout(() => nodeElement.classList.remove('shake-animation'), 400);
+        }
+        triggerToast('🔒 <b>Garis Waktu Terkunci!</b> Pelajari materi kronologi pos sebelumnya dahulu ya sejarawan muda!');
+        return;
+      }
+
+      const data = databaseMisi[key];
+      if (!data) return;
+
+      document.getElementById('storyHeaderTitle').textContent = "🔓 Gerbang Waktu SKI Terbuka!";
+      document.getElementById('storyCharacterIcon').textContent = data.avatar;
+      document.getElementById('storyTextBubble').innerHTML = `<strong>Pos: ${data.title}</strong><br><br>${data.prolog}`;
+      
+      const actionBtn = document.getElementById('storyActionBtn');
+      actionBtn.onclick = function() {
+        renderBukuSaku(key);
+        renderKuisDinamis(key);
+        renderAksiNyata(key); 
+        forceCloseStory();
+        document.getElementById('tabBukuBtn').click(); 
+        
+        // Perhitungan update XP dan Progress Bar berurutan
+        const xpSpan = document.getElementById('xpText');
+        let currentXp = parseInt(xpSpan.textContent);
+        
+        if (key === 'jahiliyah') {
+          unlockNextNode('dakwah');
+          xpSpan.textContent = (currentXp + 200) + " XP"; 
+          updateFakeProgress(40, 'Misi 2: Cahaya di Atas Bukit');
+        } else if (key === 'dakwah') {
+          unlockNextNode('hijrah');
+          xpSpan.textContent = (currentXp + 250) + " XP";
+          updateFakeProgress(60, 'Misi 3: Eksodus Agung ke Yatsrib');
+        } else if (key === 'hijrah') {
+          unlockNextNode('fathu');
+          xpSpan.textContent = (currentXp + 300) + " XP";
+          updateFakeProgress(80, 'Misi 4: Kemenangan Tanpa Darah');
+        } else if (key === 'fathu') {
+          unlockNextNode('khulafaur');
+          xpSpan.textContent = (currentXp + 350) + " XP";
+          updateFakeProgress(95, 'Misi 5: Penerus Estafet Peradaban');
+        } else if (key === 'khulafaur') {
+          xpSpan.textContent = (currentXp + 500) + " XP";
+          const finalBadge = document.getElementById('badge-khulafaur');
+          if (finalBadge) finalBadge.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #c29c47;"></i>';
+          updateFakeProgress(100, '👑 Puncak Garis Waktu: Ahli Sejarah Peradaban');
+          triggerToast('🏆 <b>Alhamdulillah!</b> Seluruh rute sejarah kebudayaan Islam selesai kamu jelajahi!');
+        }
+      };
+
+      document.getElementById('storyStoryModalOverlay').classList.add('active');
+      document.getElementById('storyModalSheet').classList.add('active');
+    }
+
+    function unlockNextNode(nextKey) {
+      const targetNode = document.getElementById(`node-${nextKey}`);
+      if (targetNode && targetNode.classList.contains('locked')) {
+        targetNode.classList.remove('locked');
+        targetNode.classList.add('unlocked');
+        
+        const badge = document.getElementById(`badge-${nextKey}`);
+        if (badge) {
+          badge.innerHTML = '<i class="fa-solid fa-circle-play" style="color: var(--history-main);"></i>';
+        }
+      }
+    }
+
+    // Mengisi Tab Lembar Catatan Kronologi Sejarah
+    function renderBukuSaku(key) {
+      const data = databaseMisi[key];
+      document.getElementById('bukuSakuTitle').textContent = `Kronologi: ${data.title}`;
+      document.getElementById('madzhabInfoBox').innerHTML = data.madzhab;
+      document.getElementById('materiDosenBox').innerHTML = data.detailMateri;
+      document.getElementById('materiDosenBox').style.display = "none"; 
+      
+      const container = document.getElementById('bukuSakuContentArea');
+      container.innerHTML = ""; 
+
+      data.steps.forEach(step => {
+        const cardHTML = `
+          <div class="image-step-card">
+            <div class="step-label">${step.label}</div>
+            <div class="step-heading">${step.title}</div>
+            <div class="step-details">${step.details}</div>
+            <button class="btn-rahasia-sah" onclick="triggerToast('🔍 Catatan Sejarah tervalidasi dengan baik!')">
+              💡 Intisari Peristiwa
+            </button>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', cardHTML);
+      });
+    }
+
+    // Fungsi Buka-Tutup Analisis Khusus Dosen
+    function toggleMateriDosen() {
+      const box = document.getElementById('materiDosenBox');
+      if(box.style.display === "none" || box.style.display === "") {
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        box.style.display = "none";
+      }
+    }
+
+    // Mengisi Kuis Berjumlah 3 Soal Dinamis
+    function renderKuisDinamis(key) {
+      const data = databaseMisi[key];
+      document.getElementById('quizHeadlineTitle').textContent = `Evaluasi: ${data.title}`;
+      
+      const container = document.getElementById('quizDynamicArea');
+      container.innerHTML = ""; 
+
+      data.quizzes.forEach((quiz, index) => {
+        const quizBoxHTML = `
+          <div class="quiz-group-box">
+            <p class="quiz-title"><b>Pertanyaan ${index + 1}:</b> ${quiz.q}</p>
+            <div class="quiz-options-vertical">
+              <button class="quiz-option-btn" onclick="checkAnswer(this, 'a', '${quiz.correct}')">${quiz.a}</button>
+              <button class="quiz-option-btn" onclick="checkAnswer(this, 'b', '${quiz.correct}')">${quiz.b}</button>
+              <button class="quiz-option-btn" onclick="checkAnswer(this, 'c', '${quiz.correct}')">${quiz.c}</button>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', quizBoxHTML);
+      });
+    }
+
+    // Memeriksa Jawaban Kuis SKI
+    function checkAnswer(button, chosen, correct) {
+      const parent = button.parentElement;
+      const allButtons = parent.querySelectorAll('.quiz-option-btn');
+      
+      allButtons.forEach(btn => btn.disabled = true);
+
+      if (chosen === correct) {
+        button.classList.add('correct');
+        triggerToast('🎉 <b>Analisis Tepat!</b> Jawabanmu akurat sesuai data sejarah. +50 XP!');
+        const xpSpan = document.getElementById('xpText');
+        xpSpan.textContent = (parseInt(xpSpan.textContent) + 50) + " XP";
+      } else {
+        button.classList.add('wrong');
+        allButtons.forEach(btn => {
+          if (btn.innerText.toLowerCase().startsWith(correct)) {
+            btn.classList.add('correct');
+          }
+        });
+        triggerToast('❌ <b>Periksa Kembali Kronologi!</b> Jawabanmu kurang tepat, pelajari lagi catatannya.');
+      }
+    }
+
+    // Mengisi Tab Jurnal Keteladan Karakter Tokoh
+    function renderAksiNyata(key) {
+      const data = databaseMisi[key];
+      document.getElementById('aksiNyataTitle').textContent = `Jurnal: ${data.actionsTitle || 'Aksi'}`;
+      
+      const container = document.getElementById('aksiNyataDynamicArea');
+      container.innerHTML = "";
+
+      data.actions.forEach((action, idx) => {
+        const actionHTML = `
+          <div class="checklist-row-interactive" onclick="toggleCheckbox(this)">
+            <span>${action}</span>
+            <input type="checkbox" id="check-act-${idx}" onclick="event.stopPropagation();">
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', actionHTML);
+      });
+
+      const btnSelesai = document.getElementById('btnSelesai');
+      btnSelesai.onclick = function() {
+        triggerToast('🚀 <b>Nilai Karakter Diadopsi!</b> Kamu berhasil meneladani nilai moral tokoh sejarah hari ini. Tambah +100 XP!');
+        const xpSpan = document.getElementById('xpText');
+        xpSpan.textContent = (parseInt(xpSpan.textContent) + 100) + " XP";
+      };
+    }
+
+    function toggleCheckbox(row) {
+      const checkbox = row.querySelector('input[type="checkbox"]');
+      checkbox.checked = !checkbox.checked;
+    }
+
+    // Fungsi Sistem Pembantu Aplikasi
+    function updateFakeProgress(percent, textTitle) {
+      document.getElementById('mainProgress').style.width = percent + "%";
+      document.getElementById('progressPercent').textContent = percent + "%";
+      document.getElementById('progressTitle').textContent = textTitle;
+    }
+
+    // Tutup Modal Story
+    function forceCloseStory() {
+      document.getElementById('storyStoryModalOverlay').classList.remove('active');
+      document.getElementById('storyModalSheet').classList.remove('active');
+    }
+
+    // Trigger Notifikasi Toast
+    function triggerToast(message) {
+      const toast = document.getElementById('toastNotification');
+      toast.innerHTML = message;
+      toast.classList.add('active');
+      setTimeout(() => toast.classList.remove('active'), 3500);
+    }
+  </script>
+</body>
+</html>

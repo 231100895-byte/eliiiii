@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>STICH – Profil</title>
+  <meta name="description" content="Profil pengguna dan pengaturan belajar di STICH." />
+  <meta name="theme-color" content="#00BFA5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
+      --ios-glass: rgba(255, 255, 255, 0.45);
+      --ios-glass-dark: rgba(255, 255, 255, 0.65);
+      --ios-border: 1px solid rgba(255, 255, 255, 0.4);
+      --ios-blur: blur(20px);
+      --text-dark: #1c1c1e;
+      --text-muted: #3a3a3c;
+      --ios-blue: #007aff;
+      --ios-green: #34c759;
+    }
+
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      -webkit-tap-highlight-color: transparent; 
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    body { 
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #eef6ff 0%, #e0f2fe 50%, #f0fdf4 100%); 
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* UKURAN smartphone dikunci disini */
+    .app-container { 
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: var(--ios-blur);
+      -webkit-backdrop-filter: var(--ios-blur);
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding-bottom: 100px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+      border-left: var(--ios-border);
+      border-right: var(--ios-border);
+      margin: 0 auto;
+    }
+
+    /* TOP BAR gaya Apple */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: var(--ios-blur);
+      -webkit-backdrop-filter: var(--ios-blur);
+      border-bottom: var(--ios-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .top-bar__left { display: flex; align-items: center; gap: 12px; }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      border: var(--ios-border);
+      display: grid;
+      place-items: center;
+      color: var(--ios-blue);
+      font-size: 16px;
+      cursor: pointer;
+      position: relative;
+    }
+    .logo__tagline { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 16px; color: var(--text-dark); }
+    .top-bar__right { display: flex; align-items: center; gap: 10px; }
+    .notif-badge { position: absolute; top: -2px; right: -2px; background: #ff3b30; color: #fff; font-size: 9px; font-weight: 900; padding: 2px 5px; border-radius: 999px; }
+    .avatar-wrap { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; border: var(--ios-border); }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* CARD PROFIL GLASSMORPHISM */
+    .profile-card { 
+      margin: 16px; 
+      padding: 20px; 
+      border-radius: 24px; 
+      background: linear-gradient(135deg, rgba(15, 184, 166, 0.45) 0%, rgba(139, 92, 246, 0.45) 100%); 
+      color: var(--text-dark); 
+      border: var(--ios-border);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.06);
+      backdrop-filter: var(--ios-blur);
+      -webkit-backdrop-filter: var(--ios-blur);
+      position: relative; 
+      overflow: hidden; 
+    }
+    .profile-top { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
+    .profile-avatar { width: 68px; height: 68px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-info h1 { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+    .profile-info p { font-size: 12px; color: #fff; opacity: 0.95; margin-top: 2px; font-weight: 600; }
+    .profile-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; position: relative; z-index: 1; }
+    
+    /* CHIP BENING */
+    .badge-chip { padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(255, 255, 255, 0.3); font-size: 11px; font-weight: 800; color: #fff; backdrop-filter: blur(5px); }
+
+    .section { padding: 0 16px 16px; }
+    .sec-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 4px; }
+    .sec-title { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .sec-link { font-size: 13px; color: var(--ios-blue); font-weight: 600; cursor: pointer; }
+
+    /* GRID STATISTIK BENING */
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-box { 
+      background: var(--ios-glass); 
+      border: var(--ios-border); 
+      border-radius: 20px; 
+      backdrop-filter: var(--ios-blur);
+      -webkit-backdrop-filter: var(--ios-blur);
+      padding: 14px; 
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+    }
+    .stat-box .label { font-size: 10px; text-transform: uppercase; color: var(--text-muted); letter-spacing: .6px; font-weight: 800; }
+    .stat-box strong { display: block; margin-top: 4px; font-size: 20px; font-family: 'Poppins', sans-serif; font-weight: 800; color: var(--text-dark); }
+
+    /* LIST PENGATURAN BENING */
+    .setting-list { display: flex; flex-direction: column; gap: 8px; }
+    .setting-item { 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      gap: 8px; 
+      padding: 12px 14px; 
+      border-radius: 20px; 
+      background: var(--ios-glass-dark); 
+      border: var(--ios-border); 
+      backdrop-filter: var(--ios-blur);
+      -webkit-backdrop-filter: var(--ios-blur);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+    }
+    .setting-label { display: flex; align-items: center; gap: 12px; }
+    .setting-label i { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: rgba(0, 122, 255, 0.15); color: var(--ios-blue); font-size: 14px; }
+    
+    /* Variasi warna icon setting */
+    .setting-item:nth-child(2) .setting-label i { background: rgba(52, 199, 89, 0.15); color: var(--ios-green); }
+    .setting-item:nth-child(3) .setting-label i { background: rgba(88, 86, 214, 0.15); color: #5856d6; }
+    .setting-item:nth-child(4) .setting-label i { background: rgba(255, 45, 85, 0.15); color: #ff2d55; }
+
+    .setting-label span { display: block; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .setting-label small { display: block; font-size: 10px; color: var(--text-muted); font-weight: 600; margin-top: 1px; }
+    
+    /* TOMBOL SWITCH KHAS APPLE */
+    .switch-pill { width: 46px; height: 26px; border-radius: 999px; background: #e5e5ea; position: relative; cursor: pointer; transition: background 0.2s; border: 0.5px solid rgba(0,0,0,0.05); }
+    .switch-pill::after { content: ''; width: 22px; height: 22px; border-radius: 50%; background: #fff; position: absolute; top: 2px; left: 2px; box-shadow: 0 3px 8px rgba(0,0,0,0.15); transition: transform 0.2s; }
+    
+    /* Contoh mode aktif pada switch kedua */
+    .setting-item:nth-child(1) .switch-pill,
+    .setting-item:nth-child(2) .switch-pill { background: var(--ios-green); }
+    .setting-item:nth-child(1) .switch-pill::after,
+    .setting-item:nth-child(2) .switch-pill::after { transform: translateX(20px); }
+
+    /* NAVBAR BAWAH BENING */
+    .bottom-nav { 
+      position: fixed; 
+      bottom: 0; 
+      width: 100%; 
+      max-width: 420px; 
+      background: rgba(255, 255, 255, 0.4); 
+      backdrop-filter: var(--ios-blur); 
+      -webkit-backdrop-filter: var(--ios-blur);
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      height: 74px; 
+      padding: 0 10px; 
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.03); 
+      border-top: var(--ios-border);
+      border-top-left-radius: 24px; 
+      border-top-right-radius: 24px; 
+      z-index: 200; 
+      left: 50%; 
+      transform: translateX(-50%); 
+    }
+    .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #8e8e93; font-size: 10px; font-weight: 800; }
+    .nav-item.active { color: #14b8a6; }
+    .nav-ico { font-size: 18px; }
+    .nav-lbl { font-size: 10px; font-weight: 700; }
+    .nav-ico--fab { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(145deg, #f59e0b, #fb7185); display: grid; place-items: center; color: #fff; box-shadow: 0 8px 16px rgba(251, 113, 133, 0.25); border: 1px solid rgba(255,255,255,0.2); }
+
+    @media (min-width: 420px) { 
+      body { padding: 18px 0; } 
+      .app-container { min-height: 820px; border-radius: 30px; } 
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="top-bar">
+      <div class="top-bar__left">
+        <a href="smart-learning.html" class="icon-btn" aria-label="Kembali"><i class="fa-solid fa-arrow-left"></i></a>
+        <div class="logo__tagline">Profil & Pengaturan</div>
+      </div>
+      <div class="top-bar__right">
+        <button class="icon-btn" aria-label="Notifikasi"><i class="fa-solid fa-bell"></i><span class="notif-badge">3</span></button>
+        <a class="avatar-wrap" href="profil.html" aria-label="Profil pengguna"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80" alt="Avatar" /></a>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="profile-card">
+        <div class="profile-top">
+          <div class="profile-avatar"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80" alt="Ahmad Zaki" /></div>
+          <div class="profile-info">
+            <h1>Ahmad Zaki</h1>
+            <p>Level 4 · Santri Cilik · Aktif 6 hari berturut-turut</p>
+          </div>
+        </div>
+        <div class="profile-badges">
+          <span class="badge-chip">⭐ 120 bintang</span>
+          <span class="badge-chip">🛡️ 450 poin akhlak</span>
+          <span class="badge-chip">📚 5 modul selesai</span>
+          <span class="badge-chip">🏅 3 badge</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-header">
+          <h2 class="sec-title"><i class="fa-solid fa-chart-simple"></i> Statistik</h2>
+          <a href="ranking.html" class="sec-link">Lihat ranking</a>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-box"><span class="label">XP total</span><strong>1,240</strong></article>
+          <article class="stat-box"><span class="label">Misi hari ini</span><strong>3/4</strong></article>
+          <article class="stat-box"><span class="label">Waktu belajar</span><strong>42 min</strong></article>
+          <article class="stat-box"><span class="label">Target minggu</span><strong>78%</strong></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-header">
+          <h2 class="sec-title"><i class="fa-solid fa-sliders"></i> Pengaturan</h2>
+          <span class="sec-link">Selesai</span>
+        </div>
+        <div class="setting-list">
+          <article class="setting-item"><div class="setting-label"><i class="fa-solid fa-bell"></i><div><span>Notifikasi</span><small>Pengingat belajar dan misi</small></div></div><div class="switch-pill"></div></article>
+          <article class="setting-item"><div class="setting-label"><i class="fa-solid fa-volume-high"></i><div><span>Suara petunjuk</span><small>Audio interaktif untuk latihan</small></div></div><div class="switch-pill"></div></article>
+          <article class="setting-item"><div class="setting-label"><i class="fa-solid fa-moon"></i><div><span>Tema gelap</span><small>Mode malam untuk belajar</small></div></div><div class="switch-pill"></div></article>
+          <article class="setting-item"><div class="setting-label"><i class="fa-solid fa-shield-heart"></i><div><span>Privasi</span><small>Kontrol data dan preferensi</small></div></div><span class="sec-link">Atur</span></article>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <a href="index.html" class="nav-item" aria-label="Beranda"><span class="nav-ico"><i class="fa-solid fa-house"></i></span><span class="nav-lbl">Beranda</span></a>
+      <a href="smart-learning.html" class="nav-item" aria-label="Belajar"><span class="nav-ico"><i class="fa-solid fa-graduation-cap"></i></span><span class="nav-lbl">Belajar</span></a>
+      <a href="misi.html" class="nav-item" aria-label="Misi"><span class="nav-ico nav-ico--fab"><i class="fa-solid fa-star"></i></span><span class="nav-lbl">Misi</span></a>
+      <a href="ranking.html" class="nav-item" aria-label="Ranking"><span class="nav-ico"><i class="fa-solid fa-chart-line"></i></span><span class="nav-lbl">Ranking</span></a>
+      <a href="profil.html" class="nav-item active" aria-label="Profil"><span class="nav-ico"><i class="fa-solid fa-user"></i></span><span class="nav-lbl">Profil</span></a>
+    </nav>
+  </div>
+</body>
+</html>

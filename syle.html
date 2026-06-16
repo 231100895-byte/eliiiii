@@ -1,0 +1,392 @@
+<link rel="stylesheet" href="style.css"> /* ==========================================================================
+   STYLE UTAMA (Pusat Desain Dashboard Aplikasi)
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #e2e8f0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: 'Nunito', sans-serif;
+  color: #27272a;
+}
+
+/* Pembungkus Utama Aplikasi - KONSISTEN HIJAU TOSKA GRADASI */
+.app-container {
+  width: 100%;
+  max-width: 375px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #49b398 0%, #318a73 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px 95px 16px; /* Ruang bawah untuk menu navigasi */
+}
+
+/* ==========================================================================
+   KOMPONEN ATAS & IDENTITAS (KONSISTEN DI SETIAP HALAMAN)
+   ========================================================================== */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  color: #ffffff;
+}
+
+.btn-back-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  font-size: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.xp-badge-top {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+}
+
+.child-profile-area {
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.meta-hub {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+  opacity: 0.9;
+}
+
+.title-main {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-top: 4px;
+}
+
+.peta-misi-title {
+  padding: 4px 0 12px 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   STRUKTUR KONTEN KACA (iOS FROSTED GLASS EFFECTS)
+   ========================================================================== */
+
+/* Wadah Utama Podium */
+.podium-container {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 28px;
+  padding: 20px 10px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.podium-spot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.podium-spot.rank-1 { order: 2; bottom: 10px; }
+.podium-spot.rank-2 { order: 1; }
+.podium-spot.rank-3 { order: 3; }
+
+.avatar-wrapper {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.avatar-wrapper img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  background: #ffffff;
+}
+
+.rank-1 .avatar-wrapper img {
+  width: 76px;
+  height: 76px;
+  border-color: #ffd700;
+}
+
+.crown {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-10deg);
+  color: #ffd700;
+  font-size: 18px;
+}
+
+.badge-number {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  color: #27272a;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+.podium-name {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Tombol Skor (Bisa Ditekan) */
+.podium-score-btn {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 4px 10px;
+  border-radius: 99px;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 4px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+/* List Ranking / Item Dashboard Lainnya */
+.rank-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rank-list-item {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.rank-list-item.is-me {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1.5px solid #ffffff;
+}
+
+.rank-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rank-item-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  width: 20px;
+}
+
+.rank-item-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.rank-item-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rank-item-tag-me {
+  background: #ffd700;
+  color: #318a73;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+}
+
+.rank-item-score {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 12px;
+  border-radius: 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+/* Efek Klik pada Tombol Skor */
+.podium-score-btn:active, .rank-item-score:active {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0.93);
+}
+
+/* ==========================================================================
+   POPUP NOTIFIKASI ALERTI / RINCIAN SKOR ALA iOS
+   ========================================================================== */
+
+.ios-popup-overlay {
+  display: none;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+}
+
+.ios-alert-box {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  width: 270px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: iosScaleUp 0.2s ease-out;
+}
+
+.ios-alert-body {
+  padding: 20px 16px;
+}
+
+.ios-alert-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+}
+
+.ios-alert-desc {
+  font-size: 13px;
+  color: #333;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.ios-alert-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #007ff6;
+  cursor: pointer;
+}
+
+@keyframes iosScaleUp {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ==========================================================================
+   MENU NAVIGASI BAWAH KACA (SESUAI GAMBAR image_763f0a.png)
+   ========================================================================== */
+
+.bottom-nav-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.2); /* Transparansi Kaca Sempurna */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.6); /* Putih samar pasif */
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  flex: 1;
+}
+
+.nav-item.active {
+  color: #ffffff; /* Putih terang tanda aktif */
+}
+
+.nav-item i {
+  font-size: 18px;
+}
+
+/* Tombol Khusus Menu Misi di Tengah */
+.nav-item.main-misi-btn {
+  position: relative;
+  top: -14px;
+}
+
+.nav-item.main-misi-btn .icon-star-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-size: 20px;
+  box-shadow: 0 6px 14px rgba(255, 126, 95, 0.4);
+}

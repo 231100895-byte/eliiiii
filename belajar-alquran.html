@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Akademi Al-Qur'an – Sahabat Petualang</title>
+  <meta name="theme-color" content="#f4f8fa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght=400;600;700;800;900&family=Poppins:wght=500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --cyan-main: #06b6d4;  
+      --cyan-light: #22d3ee; 
+      --cyan-soft: #ecfeff;  
+      --text-dark: #155e75;       
+      --track-bg: #cffafe;     
+      --purple-game: #6366f1;
+      --purple-soft: #e0e7ff;
+      
+      --bg-app: #f8fafc;
+      --card: #ffffff;
+      --muted: #64748b;
+      --shadow: 0 14px 30px rgba(15, 23, 42, 0.05);
+      --r-xl: 24px;
+      --r-lg: 18px;
+      --r-md: 14px;
+      --ff-display: 'Poppins', sans-serif;
+      --ff-body: 'Nunito', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100vh; background: #e2e8f0;
+      display: flex; justify-content: center; align-items: flex-start;
+      font-family: var(--ff-body); color: #1e293b;
+    }
+
+    .app-container {
+      width: 100%; max-width: 375px; min-height: 100vh;
+      background: var(--bg-app); box-shadow: 0 0 30px rgba(15, 23, 42, 0.08);
+      position: relative; overflow-x: hidden; display: flex; flex-direction: column;
+    }
+
+    /* Topbar Layout */
+    .topbar-minimal { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 10px; }
+    .btn-back-round {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; 
+      background: #ffffff; color: var(--cyan-main); font-size: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      transition: transform .2s ease; text-decoration: none;
+    }
+    .btn-back-round:active { transform: scale(.94); }
+    
+    .xp-badge-pill {
+      display: flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
+      background: #ffffff; color: var(--text-dark); font-size: 13px; font-weight: 800; border: 2px solid var(--cyan-main);
+    }
+    .xp-badge-pill i { color: #f59e0b; font-size: 14px; }
+
+    /* Progress Section */
+    .progress-section { padding: 8px 16px 14px; }
+    .progress-title-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--ff-display); font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 6px;
+    }
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--track-bg); }
+    .progress-fill { height: 100%; width: 20%; border-radius: 999px; background: var(--cyan-main); transition: width 0.5s ease; }
+
+    /* Hero Banner */
+    .hero-banner {
+      margin: 0 16px 16px; border-radius: var(--r-xl); padding: 20px 16px;
+      background: linear-gradient(135deg, var(--cyan-main) 0%, var(--cyan-light) 100%);
+      color: #ffffff; position: relative; overflow: hidden; box-shadow: 0 10px 24px rgba(6, 182, 212, 0.15);
+    }
+    .hero-label { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; opacity: 0.9; font-weight: 700; }
+    .hero-title { font-family: var(--ff-display); font-size: 18px; font-weight: 800; margin-top: 2px; line-height: 1.25; }
+
+    /* Navigasi Tab Utama */
+    .tab-nav-container { margin: 0 16px 12px; }
+    .tab-flex { display: flex; gap: 6px; }
+    .tab-trigger {
+      flex: 1; padding: 10px 2px; border-radius: 12px; font-size: 11px; font-weight: 800;
+      background: #ffffff; color: var(--muted); text-align: center; border: 1px solid rgba(0,0,0,0.03);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.01); transition: all .2s; cursor: pointer;
+    }
+    .tab-trigger.active { background: var(--cyan-main); color: #ffffff; box-shadow: 0 6px 14px rgba(6, 182, 212, 0.2); }
+
+    /* Panels Layout */
+    .main-content-panels { margin: 0 16px 20px; flex: 1; }
+    .panel-item { display: none; }
+    .panel-item.active { display: block; animation: smoothReveal 0.3s ease; }
+
+    /* Kartu Wadah */
+    .content-box-card {
+      background: #ffffff; border-radius: var(--r-xl); padding: 16px;
+      box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.01); margin-bottom: 16px;
+    }
+    .card-headline {
+      font-family: var(--ff-display); font-size: 14px; font-weight: 800;
+      color: var(--text-dark); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-headline div { display: flex; align-items: center; gap: 8px; }
+
+    /* List Node Map Misi Game */
+    .timeline-stack { display: flex; flex-direction: column; gap: 12px; }
+    
+    .clickable-mission-node {
+      display: flex; align-items: center; gap: 14px; background: #fafafa; padding: 14px; border-radius: 16px;
+      border: 2px solid #f1f5f9; cursor: pointer; transition: all 0.2s ease; position: relative;
+    }
+    .clickable-mission-node:hover { transform: translateY(-2px); background: #f0fdfa; border-color: var(--track-bg); }
+    .clickable-mission-node.shake-animation { animation: shakeEffect 0.4s ease; }
+
+    .node-num {
+      width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; color: #64748b;
+      display: grid; place-items: center; font-weight: 900; font-size: 14px; flex-shrink: 0; transition: all 0.3s;
+    }
+    .clickable-mission-node.unlocked .node-num { background: var(--cyan-main); color: #ffffff; }
+
+    .node-text { flex: 1; }
+    .node-text h4 { font-family: var(--ff-display); font-size: 13px; font-weight: 800; color: #475569; display: flex; align-items: center; justify-content: space-between; }
+    .clickable-mission-node.unlocked .node-text h4 { color: #1e293b; }
+    .node-text p { font-size: 11.5px; color: #94a3b8; margin-top: 2px; line-height: 1.35; }
+    .clickable-mission-node.unlocked .node-text p { color: var(--muted); }
+
+    .lock-badge { font-size: 14px; color: #94a3b8; }
+
+    /* DESIGN MODAL LAYER STORY */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.6); z-index: 999; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease; display: flex; justify-content: center; align-items: flex-end;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+    .modal-sheet-content {
+      width: 100%; max-width: 375px; max-height: 75%; background: #ffffff;
+      border-top-left-radius: var(--r-xl); border-top-right-radius: var(--r-xl);
+      transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; flex-direction: column; box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+    }
+    .modal-sheet-content.active { transform: translateY(0); }
+
+    .modal-header {
+      padding: 18px 16px; background: #ffffff; border-top-left-radius: var(--r-xl); border-top-right-radius: var(--r-xl);
+      display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9;
+    }
+    .modal-header h3 { font-family: var(--ff-display); font-size: 15px; font-weight: 800; color: #1e293b; }
+    
+    .btn-close-modal {
+      background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%;
+      cursor: pointer; color: #64748b; font-size: 14px; display: grid; place-items: center;
+    }
+
+    .modal-body-story { padding: 20px 16px; overflow-y: auto; text-align: center; }
+    .story-avatar { width: 70px; height: 70px; background: var(--cyan-soft); border-radius: 50%; display: grid; place-items: center; margin: 0 auto 12px; font-size: 32px; }
+    .story-bubble { background: #f8fafc; border-radius: 16px; padding: 14px; font-size: 13px; color: #334155; line-height: 1.5; font-weight: 600; margin-bottom: 18px; border: 1px dashed var(--track-bg); }
+    
+    .btn-go-materi {
+      width: 100%; padding: 12px; border-radius: 16px; font-size: 13px; font-weight: 800;
+      color: #ffffff; background: var(--purple-game); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    /* BUKU SAKU TIMELINE LENGKAP */
+    .book-scroll-container { display: flex; flex-direction: column; gap: 16px; position: relative; padding-left: 16px; }
+    .book-scroll-container::before {
+      content: ''; position: absolute; top: 10px; left: 14px; bottom: 10px; width: 4px;
+      background: var(--purple-game); border-radius: 2px;
+    }
+    .image-step-card {
+      background: #ffffff; border-radius: 16px; padding: 14px 14px 14px 24px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.01); position: relative; border: 1px solid #f1f5f9;
+    }
+    .image-step-card::before {
+      content: ''; position: absolute; left: -7px; top: 18px; width: 10px; height: 10px;
+      border-radius: 50%; background: #ffffff; border: 3px solid var(--purple-game); box-shadow: 0 0 0 4px #ffffff;
+    }
+    .step-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--purple-game); }
+    .step-heading { font-family: var(--ff-display); font-size: 14px; font-weight: 800; color: #1e293b; margin: 2px 0; }
+    .step-arabic { font-size: 26px; color: #0891b2; font-weight: bold; text-align: right; margin: 4px 0; direction: rtl; }
+    
+    .btn-rahasia-sah {
+      display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px;
+      background: var(--purple-soft); color: var(--purple-game); border-radius: 99px; font-size: 10.5px; font-weight: 800; border: none; cursor: pointer; margin-top: 4px;
+    }
+    
+    .madzhab-note-box {
+      margin-top: 10px; padding: 12px; background: #f8fafc; border-left: 4px solid var(--cyan-main);
+      border-radius: 8px; font-size: 11px; color: #475569; line-height: 1.4;
+    }
+
+    /* KUIS ARENA DINAMIS 3 OPSI */
+    .quiz-container-stack { display: flex; flex-direction: column; gap: 16px; }
+    .quiz-group-box { background: #fafafa; padding: 14px; border-radius: 16px; border: 1px solid #f1f5f9; margin-bottom: 10px; }
+    .quiz-title { font-size: 12.5px; font-weight: 800; margin-bottom: 10px; color: #334155; line-height: 1.4; }
+    .quiz-options-vertical { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-option-btn {
+      width: 100%; text-align: left; padding: 12px; border-radius: 12px;
+      border: 1px solid #e2e8f0; background: #ffffff; font-size: 12px; color: #1e293b; cursor: pointer;
+      transition: all 0.2s ease; font-weight: 600;
+    }
+    .quiz-option-btn.correct { background: #f0fdf4; border-color: #bbf7d0; color: #166534; font-weight: 800; }
+    .quiz-option-btn.wrong { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+
+    /* Checklist Misi Nyata */
+    .checklist-container-stack { display: flex; flex-direction: column; gap: 8px; }
+    .checklist-row-interactive {
+      display: flex; align-items: center; justify-content: space-between; padding: 12px 14px;
+      background: var(--cyan-soft); border-radius: 12px; font-size: 12px; font-weight: 700; color: var(--text-dark);
+      cursor: pointer;
+    }
+    .checklist-row-interactive input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--cyan-main); cursor: pointer;
+    }
+    .btn-submit-action {
+      width: 100%; padding: 12px; border-radius: 16px; font-size: 13px; font-weight: 800;
+      color: #ffffff; background: var(--cyan-main); border: none; cursor: pointer; margin-top: 10px;
+    }
+    .btn-submit-action.completed { background: #06b6d4; }
+
+    /* Toast Custom */
+    .toast-pop {
+      position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%);
+      background: #0f172a; color: #ffffff; padding: 12px 20px; border-radius: 16px;
+      font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 2000; width: 90%; max-width: 340px; text-align: left;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); line-height: 1.4;
+    }
+    .toast-pop.active { opacity: 1; }
+
+    /* Style Tambahan untuk Tombol Fitur Rahasia Dosen */
+    .btn-dosen-trigger {
+      display: block; width: 100%; padding: 10px; margin-top: 15px; border-radius: 12px;
+      background: #f0fdfa; color: #0891b2; font-size: 11px; font-weight: 700;
+      border: 1px dashed #22d3ee; cursor: pointer; text-align: center;
+    }
+    .box-materi-dosen {
+      display: none; margin-top: 10px; padding: 14px; background: #faf5ff; 
+      border-left: 4px solid #a855f7; border-radius: 8px; font-size: 11.5px; color: #581c87; line-height: 1.5;
+    }
+
+    @keyframes shakeEffect {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    @keyframes smoothReveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="topbar-minimal">
+      <a href="index.html" class="btn-back-round"><i class="fa-solid fa-chevron-left"></i></a>
+      <div class="xp-badge-pill"><i class="fa-solid fa-star"></i> <span id="xpText">0 XP</span></div>
+    </header>
+
+    <section class="progress-section">
+      <div class="progress-title-row"><span id="progressTitle">Misi 1: Gerbang Kehormatan</span><span id="progressPercent">20%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="mainProgress"></div></div>
+    </section>
+
+    <section class="hero-banner">
+      <div class="hero-label">Akademi Tahfidz Virtual</div>
+      <h1 class="hero-title">Petualangan Sahabat Al-Qur'an</h1>
+    </section>
+
+    <!-- NAVIGASI TAB UTAMA -->
+    <nav class="tab-nav-container">
+      <div class="tab-flex">
+        <button class="tab-trigger active" data-target="map" id="tabMapBtn">🗺️ Misi</button>
+        <button class="tab-trigger" data-target="buku" id="tabBukuBtn">📖 Buku</button>
+        <button class="tab-trigger" data-target="tantangan" id="tabKuisBtn">🎬 Kuis</button>
+        <button class="tab-trigger" data-target="aksi" id="tabAksiBtn">🚀 Aksi</button>
+      </div>
+    </nav>
+
+    <!-- AREA KONTEN AKTIF -->
+    <main class="main-content-panels">
+      
+      <!-- TAB 1: PETA JALUR MAP MISI -->
+      <article class="panel-item active" id="panel-map">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div><i class="fa-solid fa-map" style="color:var(--cyan-main);"></i> Urutan 5 Langkah Sukses</div></h2>
+          
+          <div class="timeline-stack">
+            <!-- MISI 1 (FONDASI HISTORIS) -->
+            <div class="clickable-mission-node unlocked" onclick="triggerMissionClick('sejarah')">
+              <div class="node-num">1</div>
+              <div class="node-text">
+                <h4>Misi 1: Gerbang Kehormatan</h4>
+                <p>Mengetahui asal-usul diturunkannya mukjizat Al-Qur'an di Gua Hira.</p>
+              </div>
+              <div class="lock-badge" id="badge-sejarah"><i class="fa-solid fa-circle-play" style="color: var(--cyan-main);"></i></div>
+            </div>
+
+            <!-- MISI 2 (TATA CARA FISIK) -->
+            <div id="node-adab" class="clickable-mission-node locked" onclick="triggerMissionClick('adab')">
+              <div class="node-num">2</div>
+              <div class="node-text">
+                <h4>Misi 2: Kode Etik Ksatria</h4>
+                <p>Aturan sopan santun, bersuci (wudhu), dan menghormati mushaf fisik.</p>
+              </div>
+              <div class="lock-badge" id="badge-adab"><i class="fa-solid fa-lock"></i></div>
+            </div>
+
+            <!-- MISI 3 (TEKNIK MEMBACA) -->
+            <div id="node-waqaf" class="clickable-mission-node locked" onclick="triggerMissionClick('waqaf')">
+              <div class="node-num">3</div>
+              <div class="node-text">
+                <h4>Misi 3: Rambu Lalu Lintas Ayat</h4>
+                <p>Belajar kode berhenti dan lanjut agar tidak salah mengubah arti ayat.</p>
+              </div>
+              <div class="lock-badge" id="badge-waqaf"><i class="fa-solid fa-lock"></i></div>
+            </div>
+
+            <!-- MISI 4 (PEMAHAMAN ARTI AYAT) -->
+            <div id="node-surah" class="clickable-mission-node locked" onclick="triggerMissionClick('surah')">
+              <div class="node-num">4</div>
+              <div class="node-text">
+                <h4>Misi 4: Menembus Perisai Gaib</h4>
+                <p>Memahami rahasia besar di balik keindahan Al-Ikhlas dan Al-Falaq.</p>
+              </div>
+              <div class="lock-badge" id="badge-surah"><i class="fa-solid fa-lock"></i></div>
+            </div>
+
+            <!-- MISI 5 (OUTPUT / HADIAH AKHIRAT) -->
+            <div id="node-mahkota" class="clickable-mission-node locked" onclick="triggerMissionClick('mahkota')">
+              <div class="node-num">5</div>
+              <div class="node-text">
+                <h4>Misi 5: Hadiah Mahkota Kemuliaan</h4>
+                <p>Hadiah pamungkas di akhirat bagi anak yang setia menjaga Al-Qur'an.</p>
+              </div>
+              <div class="lock-badge" id="badge-mahkota"><i class="fa-solid fa-lock"></i></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TAB 2: PUSAT BUKU SAKU -->
+      <article class="panel-item" id="panel-buku">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div id="bukuSakuTitle"> Catatan Ilmu: Asal-Usul</div></h2>
+          <div class="book-scroll-container" id="bukuSakuContentArea">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+          <div class="madzhab-note-box" id="madzhabInfoBox">
+            Info Utama.
+          </div>
+          
+          <!-- Tombol Rahasia Untuk Dosen Pembimbing/Penguji -->
+          <button class="btn-dosen-trigger" onclick="toggleMateriDosen()">
+            <i class="fa-solid fa-graduation-cap"></i> Klik untuk Analisis Akademis & Teologis (Khusus Dosen) 💡
+          </button>
+          <div class="box-materi-dosen" id="materiDosenBox">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+      </article>
+
+      <!-- TAB 3: TANTANGAN ARENA KUIS (3 SOAL) -->
+      <article class="panel-item" id="panel-tantangan">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div><i class="fa-solid fa-gamepad"></i> <span id="quizHeadlineTitle">Kuis</span></div></h2>
+          <div class="quiz-container-stack" id="quizDynamicArea">
+            <!-- Soal kuis dimuat dinamis -->
+          </div>
+        </div>
+      </article>
+
+      <!-- TAB 4: MISI HARIAN -->
+      <article class="panel-item" id="panel-aksi">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div id="aksiNyataTitle"> Jurnal Amalan</div></h2>
+          <p style="font-size: 11px; color: #64748b; margin-bottom: 12px;">Praktikkan ilmu yang kamu dapat di rumah, lalu centang jika berhasil:</p>
+          <div class="checklist-container-stack" id="aksiNyataDynamicArea">
+            <!-- Diisi otomatis dengan Checkbox Interaktif -->
+          </div>
+          <button class="btn-submit-action" id="btnSelesai">Simpan Jurnal Amalan & Dapatkan XP! 🚀</button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- FIXED MODAL LAYER -->
+    <div class="modal-overlay" id="storyStoryModalOverlay" onclick="forceCloseStory()">
+      <div class="modal-sheet-content" id="storyModalSheet" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <h3 id="storyHeaderTitle">Misi Terbuka</h3>
+          <button class="btn-close-modal" onclick="forceCloseStory()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body-story">
+          <div class="story-avatar" id="storyCharacterIcon">📖</div>
+          <div class="story-bubble" id="storyTextBubble">Prolog...</div>
+          <button class="btn-go-materi" id="storyActionBtn">
+            <span>Pelajari Materi 📖</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast-pop" id="toastNotification">Sukses!</div>
+
+  <script>
+    // DATABASE DATA: Terstruktur Logis, 3 Kuis per level, dan Detail Akademis khusus Dosen
+    const databaseMisi = {
+      sejarah: {
+        title: "Misi 1: Gerbang Kehormatan",
+        avatar: "⛰️",
+        prolog: "Kamu kembali ke masa lalu! Al-Qur'an pertama kali diturunkan di Gua Hira melalui Malaikat Jibril kepada Nabi Muhammad SAW. Al-Qur'an diturunkan bukan sebagai buku pelajaran biasa, melainkan Surat Cinta Terindah dari Allah.",
+        madzhab: "💡 <b>Kisah Singkat:</b> Momen ini sangat menegangkan ketika Nabi didekap erat dan diminta membaca (Iqra'). Al-Qur'an diturunkan berangsur-angsur selama kurang lebih 23 tahun agar mudah dipahami umat manusia.",
+        
+        // Landasan Teoretis Pengaman Sidang Skripsi/Tugas Akhir
+        detailMateri: "<b>Landasan Teologis & Historis (Nuzulul Qur'an):</b><br>Al-Qur'an diturunkan secara resmi pada malam 17 Ramadhan. Wahyu pertama yang turun adalah Surah Al-Alaq ayat 1-5:<br><br><span style='font-size:20px; color:#0891b2; display:block; text-align:right;'>اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</span><br><i>'Bacalah dengan menyebut nama Tuhanmu yang menciptakan.'</i><br><br><b>Analisis Pedagogis:</b> Melalui metode kronologis sejarah ini, siswa diajak membangun <i>emotional bonding</i> dan rasa takzim terlebih dahulu terhadap objek belajar (Al-Qur'an) sebelum masuk ke ranah kognitif tingkat lanjut (membaca/tajwid).",
+        
+        actionsTitle: "Misi Ksatria Sejarah",
+        actions: [
+          "Membaca teks terjemahan Surah Al-Alaq ayat 1-5 di rumah",
+          "Menceritakan kembali kisah ketegangan Gua Hira ke keluarga"
+        ],
+        steps: [
+          { label: "Wahyu Pertama", title: "Malam Nuzulul Qur'an", arabic: "اقْرَأْ بِاسْمِ رَبِّكَ", tip: "Artinya: 'Bacalah dengan menyebut nama Tuhanmu'. Inilah pertanda dimulainya Al-Qur'an diturunkan ke bumi." },
+          { label: "Definisi Jelas", title: "Apa itu Al-Qur'an?", tip: "Kalam (perkataan) Allah yang diturunkan kepada Nabi Muhammad sebagai mukjizat terbesar." }
+        ],
+        quizzes: [
+          { q: "Di manakah tempat suci diturunkannya wahyu Al-Qur'an pertama kali?", a: "A. Di dalam Kakbah", b: "B. Di keheningan Gua Hira", c: "C. Di atas Bukit Thursina", correct: "b" },
+          { q: "Siapakah nama Malaikat yang diutus Allah untuk menyampaikan Al-Qur'an kepada Nabi Muhammad?", a: "A. Malaikat Jibril", b: "B. Malaikat Mikail", c: "C. Malaikat Israfil", correct: "a" },
+          { q: "Al-Qur'an diturunkan secara berangsur-angsur (bertahap) selama kurang lebih...", a: "A. 5 Tahun", b: "B. 10 Tahun", c: "C. 23 Tahun", correct: "c" }
+        ]
+      },
+      adab: {
+        title: "Misi 2: Kode Etik Ksatria",
+        avatar: "🧼",
+        prolog: "Setelah tahu betapa berharganya Surat Cinta dari Allah ini, bagaimana cara kita memegangnya? Seorang ksatria wajib membersihkan diri dan bersikap penuh hormat sebelum menyentuh mushaf fisik!",
+        madzhab: "💡 <b>Aturan Utama Bersuci:</b> Sama seperti membersihkan tangan sebelum memegang barang berharga, menyentuh Al-Qur'an fisik wajib hukumnya dalam keadaan suci dari hadats kecil lewat berwudhu.",
+        
+        detailMateri: "<b>Kajian Fikih & Adab (Thaharah):</b><br>Berdasarkan kesepakatan mayoritas ulama (Madzhab Syafi'i) yang merujuk pada Surah Al-Waqi'ah ayat 79:<br><br><span style='font-size:20px; color:#0891b2; display:block; text-align:right;'>لَّا يَمَسُّهُۥٓ إِلَّا ٱلْمُطَهَّرُونَ</span><br><i>'Tidak ada yang menyentuhnya kecuali hamba-hamba yang disucikan.'</i><br><br>Siswa diwajibkan suci dari hadats kecil (berwudhu). Secara moral, penataan ruang (tidak menaruh Al-Qur'an di lantai) melatih kecerdasan afektif siswa dalam menghargai simbol-simbol keagamaan.",
+        
+        actionsTitle: "Tantangan Karakter Mulia",
+        actions: [
+          "Berwudhu dengan rapi dan sempurna sebelum mengaji",
+          "Memastikan Al-Qur'an ditaruh di tempat tinggi (tidak di lantai)"
+        ],
+        steps: [
+          { label: "Sebelum Menyentuh", title: "Kondisi Suci & Bersih", tip: "Pastikan dirimu sudah berwudhu dan terbebas dari najis kecil maupun besar." },
+          { label: "Cara Menyimpan", title: "Gunakan Tempat yang Tinggi", tip: "Duduk tegak, taruh di meja atau dekap di dada. Jangan membiarkan Al-Qur'an tergeletak di lantai." }
+        ],
+        quizzes: [
+          { q: "Manakah perilaku di bawah ini yang melanggar adab mulia terhadap Al-Qur'an?", a: "A. Membaca sambil tiduran telungkup di lantai", b: "B. Mengambil wudhu terlebih dahulu", c: "C. Meletakkannya di rak bagian paling atas", correct: "a" },
+          { q: "Sebelum menyentuh dan membaca mushaf Al-Qur'an fisik, kita wajib suci dari hadats dengan cara...", a: "A. Cuci tangan saja", b: "B. Berwudhu dengan sempurna", c: "C. Mandi memakai sabun", correct: "b" },
+          { q: "Bolehkah kita meletakkan kitab suci Al-Qur'an langsung di atas lantai?", a: "A. Boleh, kalau lantainya bersih", b: "B. Tidak boleh, harus di tempat yang tinggi/meja", c: "C. Boleh, kalau sedang buru-buru", correct: "b" }
+        ]
+      },
+      waqaf: {
+        title: "Misi 3: Rambu Lalu Lintas Ayat",
+        avatar: "🛑",
+        prolog: "Sekarang kamu sudah memegang Al-Qur'an dengan adab yang benar. Mari mulai membaca! Di tengah ayat yang panjang, napasmu butuh istirahat. Gunakan aturan gas dan rem agar artinya tidak rusak.",
+        madzhab: "💡 <b>Saran Praktis:</b> Melanggar rambu berhenti secara sengaja bisa mengubah total arti dari firman Allah. Tanda Mim (م) artinya wajib berhenti, sedangkan tanda Lam Alif (لا) dilarang berhenti.",
+        
+        detailMateri: "<b>Studi Ilmu Tajwid (Epistemologi Waqaf):</b><br>Materi difokuskan pada pengenalan makro tanda waqaf yang paling sering muncul di Mushaf Standar Indonesia:<br>1. <b>Waqaf Lazim (م):</b> Harus berhenti demi menjaga kesempurnaan makna.<br>2. <b>Waqaf Mamnu' (لا):</b> Larangan berhenti karena klausa kalimat belum sempurna secara sintaksis Arab.<br><br><b>Inovasi Media:</b> Menggunakan analogi kontekstual (Rambu Lalu Lintas: Gas & Rem) guna mempermudah jembatan keledai kognitif bagi anak usia operasional konkret.",
+        
+        actionsTitle: "Detektif Rambu Ayat",
+        actions: [
+          "Mencari simbol Mim kecil (Waqaf Lazim) di juz 30 milikmu",
+          "Mempraktikkan berhenti tepat di tanda waqaf tanpa memotong kata"
+        ],
+        steps: [
+          { label: "Wajib Berhenti", title: "Tanda Waqaf Lazim (م)", tip: "Menemukan simbol Mim kecil? Kamu wajib menghentikan bacaan dan mengambil napas baru." },
+          { label: "Wajib Lanjut", title: "Tanda Washal / Dilarang Berhenti (لا)", tip: "Simbol Lam Alif artinya kamu dilarang berhenti kecuali napasmu benar-benar habis terpaksa." }
+        ],
+        quizzes: [
+          { q: "Jika kamu melihat simbol huruf Mim kecil (م) di atas kata, artinya adalah?", a: "A. Terus melaju tanpa rem", b: "B. Boleh berhenti, boleh lanjut", c: "C. Wajib Berhenti (Waqaf Lazim)", correct: "c" },
+          { q: "Kebalikan dari berhenti, jika ada tanda Lam Alif (لا), maka rambu tersebut melarang kita untuk...", a: "A. Berhenti (Dilarang Berhenti)", b: "B. Membaca dengan keras", c: "C. Mempercepat bacaan", correct: "a" },
+          { q: "Mengapa seorang ksatria Al-Qur'an harus mematuhi rambu gas & rem (Waqaf) saat membaca?", a: "A. Agar cepat selesai membacanya", b: "B. Supaya suaranya terdengar merdu", c: "C. Agar tidak salah memotong napas yang bisa merusak arti ayat", correct: "c" }
+        ]
+      },
+      surah: {
+        title: "Misi 4: Menembus Perisai Gaib",
+        avatar: "🛡️",
+        prolog: "Hebat! Kamu sudah tahu sejarah, adab, dan teknik membaca. Sekarang, mari bongkar kekuatan rahasia di balik ayatnya! Surah Al-Ikhlas & Al-Falaq bukan sekadar hafalan, tapi adalah Perisai Pelindung dirimu.",
+        madzhab: "💡 <b>Sunnah Rasulullah:</b> Rasulullah mengajarkan kita membaca Al-Ikhlas dan Al-Falaq lalu ditiup ke telapak tangan dan diusapkan ke badan sebelum tidur agar dijaga dari gangguan jahat sepanjang malam.",
+        
+        detailMateri: "<b>Tadabbur & Integrasi Teologi Kontemporer (Al-Mu'awwidhatayn):</b><br>Pembelajaran tidak berhenti pada level hafalan (rote learning), melainkan internalisasi makna:<br>• <b>Surah Al-Ikhlas:</b> Menanamkan konsep Ketuhanan Yang Maha Esa (Tauhid) murni.<br>• <b>Surah Al-Falaq:</b> Refleksi psikologis anak untuk mengatasi rasa takut terhadap kegelapan, rasa iri (hasad), atau hal-hal metafisika negatif dengan berlindung hanya kepada Sang Pencipta.",
+        
+        actionsTitle: "Misi Perisai Malam",
+        actions: [
+          "Membaca Surah Al-Ikhlas dan Al-Falaq sebelum tidur malam ini",
+          "Menghafalkan arti dari ayat pertama Surah Al-Ikhlas"
+        ],
+        steps: [
+          { label: "Keistimewaan Al-Ikhlas", title: "Esensi Tauhid", arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ", tip: "Menegaskan Allah itu Esa. Nilai keutamaan membaca surah ini sebanding sepertiga Al-Qur'an!" },
+          { label: "Keistimewaan Al-Falaq", title: "Perisai Kejahatan Malam", arabic: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", tip: "Mengajarkan kita untuk selalu berlindung kepada Allah dari kejahatan makhluk di waktu gelap gulita." }
+        ],
+        quizzes: [
+          { q: "Membaca Surah Al-Ikhlas satu kali memiliki pahala yang sangat besar, yaitu sebanding dengan membaca...", a: "A. Seperempat Al-Qur'an", b: "B. Sepertiga Al-Qur'an", c: "C. Seluruh isi Al-Qur'an", correct: "b" },
+          { q: "Surah apakah yang mengajarkan kita untuk memohon perlindungan dari kejahatan malam dan orang yang dengki?", a: "A. Surah Al-Falaq", b: "B. Surah Al-Ikhlas", c: "C. Surah Al-Fatihah", correct: "a" },
+          { q: "Kapan waktu terbaik yang diajarkan Rasulullah untuk membaca Surah perisai diri (Al-Ikhlas & Al-Falaq) agar dijaga Allah?", a: "A. Saat sedang bermain di luar rumah", b: "B. Sebelum tidur malam dan setelah shalat", c: "C. Hanya saat sedang ujian sekolah", correct: "b" }
+        ]
+      },
+      mahkota: {
+        title: "Misi 5: Hadiah Mahkota Kemuliaan",
+        avatar: "👑",
+        prolog: "Misi Pamungkas! Setelah berjuang memahami fondasi, menata fisik, menguasai teknik, hingga meresapi makna surah, inilah puncak hadiah luar biasa yang disiapkan Allah untuk para ksatria cilik.",
+        madzhab: "💡 <b>Hadiah Cinta:</b> Bukan main-main, kebaikanmu membaca dan menjaga Al-Qur'an di dunia akan berwujud menjadi mahkota cahaya indah yang akan kamu pakaikan ke kepala Ayah dan Ibumu di akhirat nanti.",
+        
+        detailMateri: "<b>Afektif Tingkat Tinggi & Output Motivasi Internal (Eskatologi Islam):</b><br>Merujuk pada Hadits Riwayat Abu Dawud mengenai ganjaran bagi anak yang mengamalkan Al-Qur'an, yaitu dipakaikannya mahkota cahaya (<i>tajul karamah</i>) kepada orang tuanya.<br><br><b>Aspek Psikologis:</b> Tahap ini sengaja dipasang di akhir sebagai pengunci motivasi (<i>Ultimate Reward</i>). Anak digerakkan oleh empati dan rasa bakti (<i>birrul walidain</i>), bukan sekadar motivasi eksternal berupa nilai angka akademis.",
+        
+        actionsTitle: "Misi Bakti Abadi",
+        actions: [
+          "Membaca doa kebaikan untuk kedua orang tua selesai mengaji",
+          "Berjanji konsisten menyentuh Al-Qur'an setiap hari demi Ayah dan Ibu"
+        ],
+        steps: [
+          { label: "Hadiah Akhirat", title: "Mahkota Cahaya bagi Orang Tua", tip: "Bagi anak yang membaca, mempelajari, dan mengamalkan Al-Qur'an, orang tuanya dihadiahi mahkota bercahaya indah di hari kiamat." },
+          { label: "Gelar Mulia", title: "Menjadi Keluarga Allah di Bumi", tip: "Para penghafal dan pencinta Al-Qur'an adalah hamba-hamba pilihan yang paling dicintai Allah SWT." }
+        ],
+        quizzes: [
+          { q: "Apa hadiah di akhirat yang bisa diberikan anak saleh yang rajin menjaga Al-Qur'an untuk orang tuanya?", a: "A. Memakaikan Mahkota Cahaya di kepala mereka", b: "B. Memberikan istana emas dunia", c: "C. Kunci rahasia harta karun", correct: "a" },
+          { q: "Bagaimana cara ksatria cilik menjaga hadiah mahkota tersebut agar tidak hilang?", a: "A. Belajar hanya kalau disuruh guru", b: "B. Istiqomah (konsisten) membaca dan menghafal Al-Qur'an setiap hari", c: "C. Menyimpan Al-Qur'an di dalam lemari tanpa pernah dibaca", correct: "b" },
+          { q: "Selain mendapatkan mahkota untuk orang tua, para pencinta Al-Qur'an akan dianggap Allah sebagai...", a: "A. Pasukan khusus pengawal bumi", b: "B. Keluarga istimewa pilihan Allah di akhirat", c: "C. Pemimpin seluruh raja di dunia", correct: "b" }
+        ]
+      }
+    };
+
+    // Logika Tab Navigasi Atas
+    const tabs = document.querySelectorAll('.tab-trigger');
+    const panels = document.querySelectorAll('.panel-item');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(`panel-${tab.dataset.target}`).classList.add('active');
+      });
+    });
+
+    // Inisialisasi awal aplikasi
+    renderBukuSaku('sejarah');
+    renderKuisDinamis('sejarah');
+    renderAksiNyata('sejarah');
+
+    // Pengaturan Pemicu klik pada Peta Misi
+    function triggerMissionClick(key) {
+      const nodeElement = document.getElementById(`node-${key}`);
+      
+      if (key !== 'sejarah' && (!nodeElement || nodeElement.classList.contains('locked'))) {
+        if (nodeElement) {
+          nodeElement.classList.add('shake-animation');
+          setTimeout(() => nodeElement.classList.remove('shake-animation'), 400);
+        }
+        triggerToast('🔒 <b>Misi Terkunci!</b> Selesaikan kuis dan amalan pada urutan misi sebelumnya dahulu ya ksatria!');
+        return;
+      }
+
+      const data = databaseMisi[key];
+      if (!data) return;
+
+      document.getElementById('storyHeaderTitle').textContent = "🔓 Gerbang Petualangan Terbuka!";
+      document.getElementById('storyCharacterIcon').textContent = data.avatar;
+      document.getElementById('storyTextBubble').innerHTML = `<strong>Langkah: ${data.title}</strong><br><br>${data.prolog}`;
+      
+      const actionBtn = document.getElementById('storyActionBtn');
+      actionBtn.onclick = function() {
+        renderBukuSaku(key);
+        renderKuisDinamis(key);
+        renderAksiNyata(key); 
+        forceCloseStory();
+        document.getElementById('tabBukuBtn').click(); 
+        
+        // Perhitungan update XP dan Progress Bar berurutan
+        const xpSpan = document.getElementById('xpText');
+        let currentXp = parseInt(xpSpan.textContent);
+        
+        if (key === 'sejarah') {
+          unlockNextNode('adab');
+          xpSpan.textContent = (currentXp + 200) + " XP"; 
+          updateFakeProgress(40, 'Misi 2: Kode Etik Ksatria');
+        } else if (key === 'adab') {
+          unlockNextNode('waqaf');
+          xpSpan.textContent = (currentXp + 250) + " XP";
+          updateFakeProgress(60, 'Misi 3: Rambu Lalu Lintas Ayat');
+        } else if (key === 'waqaf') {
+          unlockNextNode('surah');
+          xpSpan.textContent = (currentXp + 300) + " XP";
+          updateFakeProgress(80, 'Misi 4: Menembus Perisai Gaib');
+        } else if (key === 'surah') {
+          unlockNextNode('mahkota');
+          xpSpan.textContent = (currentXp + 350) + " XP";
+          updateFakeProgress(95, 'Misi 5: Hadiah Mahkota Kemuliaan');
+        } else if (key === 'mahkota') {
+          xpSpan.textContent = (currentXp + 500) + " XP";
+          const finalBadge = document.getElementById('badge-mahkota');
+          if (finalBadge) finalBadge.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #06b6d4;"></i>';
+          updateFakeProgress(100, '👑 Level MAX: Hafiz Sahabat Al-Qur\'an');
+          triggerToast('🏆 <b>Subhanallah!</b> Semua langkah petualangan Al-Qur\'an telah tuntas kamu pelajari!');
+        }
+      };
+
+      document.getElementById('storyStoryModalOverlay').classList.add('active');
+      document.getElementById('storyModalSheet').classList.add('active');
+    }
+
+    function unlockNextNode(nextKey) {
+      const targetNode = document.getElementById(`node-${nextKey}`);
+      if (targetNode && targetNode.classList.contains('locked')) {
+        targetNode.classList.remove('locked');
+        targetNode.classList.add('unlocked');
+        
+        const badge = document.getElementById(`badge-${nextKey}`);
+        if (badge) {
+          badge.innerHTML = '<i class="fa-solid fa-circle-play" style="color: var(--cyan-main);"></i>';
+        }
+      }
+    }
+
+    // Mengisi Tab Lembar Buku Ilmu
+    function renderBukuSaku(key) {
+      const data = databaseMisi[key];
+      document.getElementById('bukuSakuTitle').textContent = ` Catatan Ilmu: ${data.title}`;
+      document.getElementById('madzhabInfoBox').innerHTML = data.madzhab;
+      document.getElementById('materiDosenBox').innerHTML = data.detailMateri;
+      document.getElementById('materiDosenBox').style.display = "none"; // Reset tutup saat ganti materi
+      
+      const container = document.getElementById('bukuSakuContentArea');
+      container.innerHTML = ""; 
+
+      data.steps.forEach(step => {
+        const cardHTML = `
+          <div class="image-step-card">
+            <div class="step-label">${step.label}</div>
+            <div class="step-heading">${step.title}</div>
+            <div class="step-arabic">${step.arabic || ''}</div>
+            <button class="btn-rahasia-sah" onclick="triggerToast('${escapeHtml(step.tip)}')">
+              💡 Intisari Ilmu
+            </button>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', cardHTML);
+      });
+    }
+
+    // Fungsi Buka-Tutup Materi Dosen (Rahasia)
+    function toggleMateriDosen() {
+      const box = document.getElementById('materiDosenBox');
+      if(box.style.display === "none" || box.style.display === "") {
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        box.style.display = "none";
+      }
+    }
+
+    // Mengisi Tab Tantangan Kuis Berjumlah 3 Soal Dinamis
+    function renderKuisDinamis(key) {
+      const data = databaseMisi[key];
+      document.getElementById('quizHeadlineTitle').textContent = `Kuis: ${data.title}`;
+      
+      const container = document.getElementById('quizDynamicArea');
+      container.innerHTML = ""; 
+
+      data.quizzes.forEach((quiz, index) => {
+        const quizBoxHTML = `
+          <div class="quiz-group-box">
+            <p class="quiz-title"><b>Soal ${index + 1}:</b> ${quiz.q}</p>
+            <div class="quiz-options-vertical">
+              <button class="quiz-option-btn" onclick="checkAnswer(this, 'a', '${quiz.correct}')">${quiz.a}</button>
+              <button class="quiz-option-btn" onclick="checkAnswer(this, 'b', '${quiz.correct}')">${quiz.b}</button>
+              <button class="quiz-option-btn" onclick="checkAnswer(this, 'c', '${quiz.correct}')">${quiz.c}</button>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', quizBoxHTML);
+      });
+    }
+
+    // Memeriksa Jawaban Kuis Benar / Salah
+    function checkAnswer(button, chosen, correct) {
+      const parent = button.parentElement;
+      const allButtons = parent.querySelectorAll('.quiz-option-btn');
+      
+      // Kunci semua tombol agar tidak bisa klik berkali-kali setelah menjawab
+      allButtons.forEach(btn => btn.disabled = true);
+
+      if (chosen === correct) {
+        button.classList.add('correct');
+        triggerToast('🎉 <b>Hebat!</b> Jawabanmu tepat sekali. Tambah +50 XP!');
+        const xpSpan = document.getElementById('xpText');
+        xpSpan.textContent = (parseInt(xpSpan.textContent) + 50) + " XP";
+      } else {
+        button.classList.add('wrong');
+        // Cari dan tunjukkan mana jawaban yang benar
+        allButtons.forEach(btn => {
+          if (btn.innerText.toLowerCase().startsWith(correct)) {
+            btn.classList.add('correct');
+          }
+        });
+        triggerToast('❌ <b>Ayo Belajar Lagi!</b> Jawabanmu kurang tepat, ksatria.');
+      }
+    }
+
+    // Mengisi Tab Jurnal Amalan Aksi Nyata
+    function renderAksiNyata(key) {
+      const data = databaseMisi[key];
+      document.getElementById('aksiNyataTitle').textContent = `Jurnal: ${data.actionsTitle || 'Amalan'}`;
+      
+      const container = document.getElementById('aksiNyataDynamicArea');
+      container.innerHTML = "";
+
+      data.actions.forEach((action, idx) => {
+        const actionHTML = `
+          <div class="checklist-row-interactive" onclick="toggleCheckbox(this)">
+            <span>${action}</span>
+            <input type="checkbox" id="check-act-${idx}" onclick="event.stopPropagation();">
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', actionHTML);
+      });
+
+      // Konfigurasi klik tombol simpan jurnal
+      const btnSelesai = document.getElementById('btnSelesai');
+      btnSelesai.onclick = function() {
+        triggerToast('🚀 <b>Jurnal Amalan Disimpan!</b> Berhasil mempraktikkan ilmu nyata. Tambah +100 XP!');
+        const xpSpan = document.getElementById('xpText');
+        xpSpan.textContent = (parseInt(xpSpan.textContent) + 100) + " XP";
+      };
+    }
+
+    function toggleCheckbox(row) {
+      const checkbox = row.querySelector('input[type="checkbox"]');
+      checkbox.checked = !checkbox.checked;
+    }
+
+    // Fungsi Sistem Pembantu Aplikasi
+    function updateFakeProgress(percent, textTitle) {
+      document.getElementById('mainProgress').style.width = percent + "%";
+      document.getElementById('progressPercent').textContent = percent + "%";
+      document.getElementById('progressTitle').textContent = textTitle;
+    }
+
+    function forceCloseStory() {
+      document.getElementById('storyStoryModalOverlay').classList.remove('active');
+      document.getElementById('storyModalSheet').classList.remove('active');
+    }
+
+    function triggerToast(message) {
+      const toast = document.getElementById('toastNotification');
+      toast.innerHTML = message;
+      toast.classList.add('active');
+      setTimeout(() => toast.classList.remove('active'), 3500);
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/'/g, "\\'");
+    }
+  </script>
+</body>
+</html>

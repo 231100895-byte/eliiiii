@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>STICH – Smart Learning Adventure</title>
+  <meta name="description" content="Modul pembelajaran PAI interaktif dengan konsep petualangan yang seru.">
+  <meta name="theme-color" content="#00BFA5">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --ios-glass: rgba(255, 255, 255, 0.45);
+      --ios-glass-dark: rgba(255, 255, 255, 0.65);
+      --ios-border: 1px solid rgba(255, 255, 255, 0.4);
+      --ios-blur: blur(20px);
+      --text-dark: #1c1c1e;
+      --text-muted: #48484a;
+      --ios-blue: #007aff;
+      --ios-teal: #14b8a6;
+      --pink: #ec4899;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #eef6ff 0%, #e0f2fe 50%, #f0fdf4 100%);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    
+    a { text-decoration: none; color: inherit; }
+
+    /* UKURAN SMARTPHONE DIKUNCI */
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: var(--ios-blur);
+      -webkit-backdrop-filter: var(--ios-blur);
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding-bottom: 100px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+      border-left: var(--ios-border);
+      border-right: var(--ios-border);
+      margin: 0 auto;
+    }
+
+    /* HEADER PETA MISI GAYA GLASS iOs */
+    .mission-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.75) 0%, rgba(20, 184, 166, 0.6) 100%);
+      color: #fff;
+      backdrop-filter: var(--ios-blur);
+      -webkit-backdrop-filter: var(--ios-blur);
+      border-bottom: var(--ios-border);
+      box-shadow: 0 10px 30px rgba(15, 118, 110, 0.1);
+    }
+
+    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    
+    .back-chip {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      border: var(--ios-border);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    
+    .chip-pill {
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      border: var(--ios-border);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .title-wrap { flex: 1; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 1.2px; font-size: 10px; opacity: 0.85; font-weight: 800; color: #ccfbf1; }
+    .main-title { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 800; margin-top: 1px; }
+
+    /* HERO CARD INTERNAL HEADER */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .hero-line { display: flex; justify-content: space-between; align-items: center; font-size: 11px; opacity: 0.9; font-weight: 700; }
+    .badge-hero { display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, 0.2); border-radius: 999px; padding: 4px 8px; font-size: 9px; font-weight: 800; text-transform: uppercase; }
+    .hero-name { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 900; margin-top: 4px; }
+    .hero-sub { font-size: 11.5px; line-height: 1.4; opacity: 0.9; margin-top: 4px; }
+    
+    .hero-stats { display: flex; gap: 8px; margin-top: 12px; }
+    .stat-box { flex: 1; border-radius: 14px; padding: 8px; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.15); text-align: center; }
+    .stat-label { font-size: 8.5px; text-transform: uppercase; letter-spacing: .5px; opacity: 0.8; font-weight: 800; }
+    .stat-value { font-family: 'Poppins', sans-serif; font-size: 13.5px; font-weight: 800; margin-top: 1px; }
+
+    /* LAYOUT KONTEN UTAMA */
+    .content-shell { padding: 16px 16px 0; }
+    .section-head { margin-bottom: 12px; padding-left: 2px; }
+    .section-kicker { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--ios-teal); font-weight: 900; }
+    .section-title { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 800; color: var(--text-dark); margin-top: 1px; }
+
+    /* GRID PETA MISI GLASSMORPHISM COLOURED */
+    .mission-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .mission-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 175px;
+      border-radius: 22px;
+      padding: 14px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      border: var(--ios-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .mission-card:active { transform: scale(0.97); }
+    
+    /* Varian Background Transparan Berwarna */
+    .mission-card--fiqih { background: linear-gradient(135deg, rgba(249, 115, 22, 0.7) 0%, rgba(234, 88, 12, 0.55) 100%); }
+    .mission-card--tajwid { background: linear-gradient(135deg, rgba(20, 184, 166, 0.7) 0%, rgba(13, 148, 136, 0.55) 100%); }
+    .mission-card--akidah { background: linear-gradient(135deg, rgba(139, 92, 246, 0.7) 0%, rgba(124, 58, 237, 0.55) 100%); }
+    .mission-card--sejarah { background: linear-gradient(135deg, rgba(202, 138, 4, 0.7) 0%, rgba(161, 98, 7, 0.55) 100%); }
+
+    .topline { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .emoji-bubble { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.25); font-size: 16px; }
+    .mini-status { padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.2); font-size: 9px; font-weight: 800; letter-spacing: .2px; }
+    
+    .mission-title { font-family: 'Poppins', sans-serif; font-size: 13px; line-height: 1.3; font-weight: 800; margin-top: 12px; text-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .mission-desc { font-size: 10.5px; line-height: 1.35; margin-top: 4px; color: rgba(255,255,255,0.95); font-weight: 600; }
+    
+    .mission-meta { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; font-weight: 800; }
+    .meta-chip { padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.2); }
+
+    /* STRIP TARGET & TIPS BENING */
+    .quick-strip { margin: 16px 16px 0; display: grid; gap: 10px; }
+    .quick-card { 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      gap: 12px; 
+      border-radius: 20px; 
+      padding: 12px 14px; 
+      background: var(--ios-glass-dark); 
+      border: var(--ios-border); 
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+      font-size: 11px; 
+      color: var(--text-dark);
+    }
+    .quick-card strong { display: block; font-family: 'Poppins', sans-serif; font-size: 13px; color: var(--text-dark); margin-bottom: 1px; }
+    .quick-cta { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; background: rgba(0, 122, 255, 0.12); color: var(--ios-blue); font-weight: 800; border: 1px solid rgba(0, 122, 255, 0.2); font-size: 11px; cursor: pointer; }
+    .quick-strip .quick-card:nth-child(2) .quick-cta { background: rgba(20, 184, 166, 0.12); color: var(--ios-teal); border: 1px solid rgba(20, 184, 166, 0.2); }
+
+    /* NAVBAR BAWAH GLASSMORPHISM (MATCH DENGAN PROFIL) */
+    .bottom-nav { 
+      position: fixed; 
+      bottom: 0; 
+      width: 100%; 
+      max-width: 420px; 
+      background: rgba(255, 255, 255, 0.4); 
+      backdrop-filter: var(--ios-blur); 
+      -webkit-backdrop-filter: var(--ios-blur);
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      height: 74px; 
+      padding: 0 10px; 
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.03); 
+      border-top: var(--ios-border);
+      border-top-left-radius: 24px; 
+      border-top-right-radius: 24px; 
+      z-index: 200; 
+      left: 50%; 
+      transform: translateX(-50%); 
+    }
+    .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #8e8e93; font-size: 10px; font-weight: 800; }
+    .nav-item.active { color: #14b8a6; }
+    .nav-ico { font-size: 18px; }
+    .nav-item span { font-size: 10px; font-weight: 700; }
+    .nav-item--fab { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(145deg, #f59e0b, #fb7185); display: grid; place-items: center; color: #fff; box-shadow: 0 8px 16px rgba(251, 113, 133, 0.25); border: 1px solid rgba(255,255,255,0.2); flex: none; margin: 0 10px; }
+    .nav-item--fab .nav-ico { margin-top: 0; }
+
+    @media (min-width: 420px) { 
+      body { padding: 18px 0; } 
+      .app-container { min-height: 820px; border-radius: 30px; } 
+    }
+    @media (max-width: 380px) { 
+      .mission-grid { grid-template-columns: 1fr; } 
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="mission-header">
+      <div class="header-row">
+        <a href="index.html" class="back-chip" aria-label="Kembali ke beranda"><i class="fa-solid fa-arrow-left"></i></a>
+        <div class="title-wrap">
+          <div class="eyebrow">STICH • Mission Hub</div>
+          <div class="main-title">Dashboard Peta Misi Muslim</div>
+        </div>
+        <span class="chip-pill"><i class="fa-solid fa-star"></i> XP 1.420</span>
+      </div>
+
+      <section class="hero-card">
+        <div class="hero-line">
+          <span>Nama Anak</span>
+          <span class="badge-hero"><i class="fa-solid fa-crown"></i> Pahlawan STICH Muda</span>
+        </div>
+        <h1 class="hero-name">Ahmad Zaki</h1>
+        <p class="hero-sub">Selamat datang di pusat misi Muslim. Pilih wilayah belajar yang ingin kamu jelajahi hari ini, lalu isi tantangan dengan semangat dan amanah.</p>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-label">Total Skor</span>
+            <span class="stat-value">1.420 XP</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Misi Selesai</span>
+            <span class="stat-value">6/8</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Streak</span>
+            <span class="stat-value">7 Hari</span>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main class="content-shell">
+      <section class="section-head">
+        <div>
+          <div class="section-kicker">Peta misi</div>
+          <h2 class="section-title">Wilayah belajar yang siap dijelajah</h2>
+        </div>
+      </section>
+
+      <section class="mission-grid">
+        <a href="belajar-fiqih.html" class="mission-card mission-card--fiqih" aria-label="Wilayah Kampung Fiqih">
+          <div class="topline">
+            <span class="emoji-bubble">🌊</span>
+            <span class="mini-status">100% Selesai ✅</span>
+          </div>
+          <div>
+            <div class="mission-title">Kampung Fiqih - Misi Air Suci</div>
+            <p class="mission-desc">Belajar wudhu, tayamum, dan menjaga kebersihan hati dengan petualangan seru.</p>
+          </div>
+          <div class="mission-meta"><span class="meta-chip">Fiqih</span><span class="meta-chip">+120 XP</span></div>
+        </a>
+
+        <a href="belajar-alquran.html" class="mission-card mission-card--tajwid" aria-label="Wilayah Hutan Tajwid">
+          <div class="topline">
+            <span class="emoji-bubble">🔍</span>
+            <span class="mini-status">Baru Dibuka 🔓</span>
+          </div>
+          <div>
+            <div class="mission-title">Hutan Tajwid - Detektif Kasus</div>
+            <p class="mission-desc">Bantu detektif menemukan bacaan yang benar dan jaga kejelasan suara saat membaca.</p>
+          </div>
+          <div class="mission-meta"><span class="meta-chip">Al-Qur'an</span><span class="meta-chip">+150 XP</span></div>
+        </a>
+
+        <a href="belajar-akidah.html" class="mission-card mission-card--akidah" aria-label="Wilayah Kubah Akidah">
+          <div class="topline">
+            <span class="emoji-bubble">🛡️</span>
+            <span class="mini-status">Siap Belajar ✨</span>
+          </div>
+          <div>
+            <div class="mission-title">Kubah Akidah - Penjaga Hati</div>
+            <p class="mission-desc">Pelajari rukun iman dan sabar menjaga hati agar tetap bersih, kuat, dan penuh keimanan.</p>
+          </div>
+          <div class="mission-meta"><span class="meta-chip">Akidah</span><span class="meta-chip">+140 XP</span></div>
+        </a>
+
+        <a href="belajar-sejarah.html" class="mission-card mission-card--sejarah" aria-label="Wilayah Gerbang Sejarah">
+          <div class="topline">
+            <span class="emoji-bubble">⏳</span>
+            <span class="mini-status">Misi Bonus ⭐</span>
+          </div>
+          <div>
+            <div class="mission-title">Gerbang Sejarah - Penjelajah Waktu</div>
+            <p class="mission-desc">Jelajahi kisah Nabi Muhammad SAW dan sifat Al-Amin lewat misi interaktif yang seru.</p>
+          </div>
+          <div class="mission-meta"><span class="meta-chip">Sejarah</span><span class="meta-chip">+180 XP</span></div>
+        </a>
+      </section>
+
+      <section class="quick-strip">
+        <article class="quick-card">
+          <div>
+            <strong>Target Hari Ini</strong>
+            Selesaikan 2 misi dan kumpulkan bonus bintang.
+          </div>
+          <span class="quick-cta">🚀 Mulai</span>
+        </article>
+        <article class="quick-card">
+          <div>
+            <strong>Tip Pahlawan</strong>
+            Fokus pada satu wilayah dulu, lalu buka misi berikutnya.
+          </div>
+          <span class="quick-cta">💡 Tips</span>
+        </article>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <a href="index.html" class="nav-item" id="nav-home" aria-label="Beranda"><i class="fa-solid fa-house nav-ico"></i><span>Beranda</span></a>
+      <a href="smart-learning.html" class="nav-item active" id="nav-belajar" aria-label="Belajar" aria-current="page"><i class="fa-solid fa-book-open nav-ico"></i><span>Belajar</span></a>
+      <a href="misi.html" class="nav-item nav-item--fab" id="nav-misi" aria-label="Misi"><i class="fa-solid fa-star nav-ico"></i><span>Misi</span></a>
+      <a href="ranking.html" class="nav-item" id="nav-rank" aria-label="Ranking"><i class="fa-solid fa-trophy nav-ico"></i><span>Ranking</span></a>
+      <a href="profil.html" class="nav-item" id="nav-profil" aria-label="Profil"><i class="fa-solid fa-user nav-ico"></i><span>Profil</span></a>
+    </nav>
+  </div>
+</body>
+</html>

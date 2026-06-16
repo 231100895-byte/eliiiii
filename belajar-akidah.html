@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Akademi Akidah – Sahabat Petualang</title>
+  <meta name="theme-color" content="#f4f8fa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght=400;600;700;800;900&family=Poppins:wght=500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --cyan-main: #0284c7;  
+      --cyan-light: #38bdf8; 
+      --cyan-soft: #f0f9ff;  
+      --text-dark: #0c4a6e;       
+      --track-bg: #e0f2fe;     
+      --purple-game: #8b5cf6;
+      --purple-soft: #f3e8ff;
+      
+      --bg-app: #f8fafc;
+      --card: #ffffff;
+      --muted: #64748b;
+      --shadow: 0 14px 30px rgba(15, 23, 42, 0.05);
+      --r-xl: 24px;
+      --r-lg: 18px;
+      --r-md: 14px;
+      --ff-display: 'Poppins', sans-serif;
+      --ff-body: 'Nunito', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100vh; background: #e2e8f0;
+      display: flex; justify-content: center; align-items: flex-start;
+      font-family: var(--ff-body); color: #1e293b;
+    }
+
+    .app-container {
+      width: 100%; max-width: 375px; min-height: 100vh;
+      background: var(--bg-app); box-shadow: 0 0 30px rgba(15, 23, 42, 0.08);
+      position: relative; overflow-x: hidden; display: flex; flex-direction: column;
+    }
+
+    /* Topbar Layout */
+    .topbar-minimal { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 10px; }
+    .btn-back-round {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; 
+      background: #ffffff; color: var(--cyan-main); font-size: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      transition: transform .2s ease; text-decoration: none;
+    }
+    .btn-back-round:active { transform: scale(.94); }
+    
+    .xp-badge-pill {
+      display: flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px;
+      background: #ffffff; color: var(--text-dark); font-size: 13px; font-weight: 800; border: 2px solid var(--cyan-main);
+    }
+    .xp-badge-pill i { color: #f59e0b; font-size: 14px; }
+
+    /* Progress Section */
+    .progress-section { padding: 8px 16px 14px; }
+    .progress-title-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--ff-display); font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 6px;
+    }
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--track-bg); }
+    .progress-fill { height: 100%; width: 20%; border-radius: 999px; background: var(--cyan-main); transition: width 0.5s ease; }
+
+    /* Hero Banner */
+    .hero-banner {
+      margin: 0 16px 16px; border-radius: var(--r-xl); padding: 20px 16px;
+      background: linear-gradient(135deg, var(--cyan-main) 0%, var(--cyan-light) 100%);
+      color: #ffffff; position: relative; overflow: hidden; box-shadow: 0 10px 24px rgba(2, 132, 199, 0.15);
+    }
+    .hero-label { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; opacity: 0.9; font-weight: 700; }
+    .hero-title { font-family: var(--ff-display); font-size: 18px; font-weight: 800; margin-top: 2px; line-height: 1.25; }
+
+    /* Navigasi Tab Utama */
+    .tab-nav-container { margin: 0 16px 12px; }
+    .tab-flex { display: flex; gap: 6px; }
+    .tab-trigger {
+      flex: 1; padding: 10px 2px; border-radius: 12px; font-size: 11px; font-weight: 800;
+      background: #ffffff; color: var(--muted); text-align: center; border: 1px solid rgba(0,0,0,0.03);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.01); transition: all .2s; cursor: pointer;
+    }
+    .tab-trigger.active { background: var(--cyan-main); color: #ffffff; box-shadow: 0 6px 14px rgba(2, 132, 199, 0.2); }
+
+    /* Panels Layout */
+    .main-content-panels { margin: 0 16px 20px; flex: 1; }
+    .panel-item { display: none; }
+    .panel-item.active { display: block; animation: smoothReveal 0.3s ease; }
+
+    /* Kartu Wadah */
+    .content-box-card {
+      background: #ffffff; border-radius: var(--r-xl); padding: 16px;
+      box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.01); margin-bottom: 16px;
+    }
+    .card-headline {
+      font-family: var(--ff-display); font-size: 14px; font-weight: 800;
+      color: var(--text-dark); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-headline div { display: flex; align-items: center; gap: 8px; }
+
+    /* List Node Map Misi Game */
+    .timeline-stack { display: flex; flex-direction: column; gap: 12px; }
+    
+    .clickable-mission-node {
+      display: flex; align-items: center; gap: 14px; background: #fafafa; padding: 14px; border-radius: 16px;
+      border: 2px solid #f1f5f9; cursor: pointer; transition: all 0.2s ease; position: relative;
+    }
+    .clickable-mission-node:hover { transform: translateY(-2px); background: #f0f9ff; border-color: var(--track-bg); }
+    .clickable-mission-node.shake-animation { animation: shakeEffect 0.4s ease; }
+
+    .node-num {
+      width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; color: #64748b;
+      display: grid; place-items: center; font-weight: 900; font-size: 14px; flex-shrink: 0; transition: all 0.3s;
+    }
+    .clickable-mission-node.unlocked .node-num { background: var(--cyan-main); color: #ffffff; }
+
+    .node-text { flex: 1; }
+    .node-text h4 { font-family: var(--ff-display); font-size: 13px; font-weight: 800; color: #475569; display: flex; align-items: center; justify-content: space-between; }
+    .clickable-mission-node.unlocked .node-text h4 { color: #1e293b; }
+    .node-text p { font-size: 11.5px; color: #94a3b8; margin-top: 2px; line-height: 1.35; }
+    .clickable-mission-node.unlocked .node-text p { color: var(--muted); }
+
+    .lock-badge { font-size: 14px; color: #94a3b8; }
+
+    /* DESIGN MODAL LAYER STORY */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.6); z-index: 999; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease; display: flex; justify-content: center; align-items: flex-end;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+    .modal-sheet-content {
+      width: 100%; max-width: 375px; max-height: 75%; background: #ffffff;
+      border-top-left-radius: var(--r-xl); border-top-right-radius: var(--r-xl);
+      transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; flex-direction: column; box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+    }
+    .modal-sheet-content.active { transform: translateY(0); }
+
+    .modal-header {
+      padding: 18px 16px; background: #ffffff; border-top-left-radius: var(--r-xl); border-top-right-radius: var(--r-xl);
+      display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9;
+    }
+    .modal-header h3 { font-family: var(--ff-display); font-size: 15px; font-weight: 800; color: #1e293b; }
+    
+    .btn-close-modal {
+      background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%;
+      cursor: pointer; color: #64748b; font-size: 14px; display: grid; place-items: center;
+    }
+
+    .modal-body-story { padding: 20px 16px; overflow-y: auto; text-align: center; }
+    .story-avatar { width: 70px; height: 70px; background: var(--cyan-soft); border-radius: 50%; display: grid; place-items: center; margin: 0 auto 12px; font-size: 32px; }
+    .story-bubble { background: #f8fafc; border-radius: 16px; padding: 14px; font-size: 13px; color: #334155; line-height: 1.5; font-weight: 600; margin-bottom: 18px; border: 1px dashed var(--track-bg); }
+    
+    .btn-go-materi {
+      width: 100%; padding: 12px; border-radius: 16px; font-size: 13px; font-weight: 800;
+      color: #ffffff; background: var(--purple-game); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    /* BUKU SAKU TIMELINE LENGKAP */
+    .book-scroll-container { display: flex; flex-direction: column; gap: 16px; position: relative; padding-left: 16px; }
+    .book-scroll-container::before {
+      content: ''; position: absolute; top: 10px; left: 14px; bottom: 10px; width: 4px;
+      background: var(--purple-game); border-radius: 2px;
+    }
+    .image-step-card {
+      background: #ffffff; border-radius: 16px; padding: 14px 14px 14px 24px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.01); position: relative; border: 1px solid #f1f5f9;
+    }
+    .image-step-card::before {
+      content: ''; position: absolute; left: -7px; top: 18px; width: 10px; height: 10px;
+      border-radius: 50%; background: #ffffff; border: 3px solid var(--purple-game); box-shadow: 0 0 0 4px #ffffff;
+    }
+    .step-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--purple-game); }
+    .step-heading { font-family: var(--ff-display); font-size: 14px; font-weight: 800; color: #1e293b; margin: 2px 0; }
+    .step-arabic { font-size: 26px; color: #0369a1; font-weight: bold; text-align: right; margin: 4px 0; direction: rtl; }
+    
+    .btn-rahasia-sah {
+      display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px;
+      background: var(--purple-soft); color: var(--purple-game); border-radius: 99px; font-size: 10.5px; font-weight: 800; border: none; cursor: pointer; margin-top: 4px;
+    }
+    
+    .madzhab-note-box {
+      margin-top: 10px; padding: 12px; background: #f8fafc; border-left: 4px solid var(--cyan-main);
+      border-radius: 8px; font-size: 11px; color: #475569; line-height: 1.4;
+    }
+
+    /* KUIS ARENA DINAMIS 3 OPSI */
+    .quiz-container-stack { display: flex; flex-direction: column; gap: 16px; }
+    .quiz-group-box { background: #fafafa; padding: 14px; border-radius: 16px; border: 1px solid #f1f5f9; margin-bottom: 10px; }
+    .quiz-title { font-size: 12.5px; font-weight: 800; margin-bottom: 10px; color: #334155; line-height: 1.4; }
+    .quiz-options-vertical { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-option-btn {
+      width: 100%; text-align: left; padding: 12px; border-radius: 12px;
+      border: 1px solid #e2e8f0; background: #ffffff; font-size: 12px; color: #1e293b; cursor: pointer;
+      transition: all 0.2s ease; font-weight: 600;
+    }
+    .quiz-option-btn.correct { background: #f0fdf4; border-color: #bbf7d0; color: #166534; font-weight: 800; }
+    .quiz-option-btn.wrong { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+
+    /* Checklist Misi Nyata */
+    .checklist-container-stack { display: flex; flex-direction: column; gap: 8px; }
+    .checklist-row-interactive {
+      display: flex; align-items: center; justify-content: space-between; padding: 12px 14px;
+      background: var(--cyan-soft); border-radius: 12px; font-size: 12px; font-weight: 700; color: var(--text-dark);
+      cursor: pointer;
+    }
+    .checklist-row-interactive input[type="checkbox"] {
+      width: 18px; height: 18px; accent-color: var(--cyan-main); cursor: pointer;
+    }
+    .btn-submit-action {
+      width: 100%; padding: 12px; border-radius: 16px; font-size: 13px; font-weight: 800;
+      color: #ffffff; background: var(--cyan-main); border: none; cursor: pointer; margin-top: 10px;
+    }
+    .btn-submit-action.completed { background: #0284c7; }
+
+    /* Toast Custom */
+    .toast-pop {
+      position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%);
+      background: #0f172a; color: #ffffff; padding: 12px 20px; border-radius: 16px;
+      font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 2000; width: 90%; max-width: 340px; text-align: left;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); line-height: 1.4;
+    }
+    .toast-pop.active { opacity: 1; }
+
+    /* Style Tambahan untuk Tombol Fitur Rahasia Dosen */
+    .btn-dosen-trigger {
+      display: block; width: 100%; padding: 10px; margin-top: 15px; border-radius: 12px;
+      background: #f0f9ff; color: #0284c7; font-size: 11px; font-weight: 700;
+      border: 1px dashed #38bdf8; cursor: pointer; text-align: center;
+    }
+    .box-materi-dosen {
+      display: none; margin-top: 10px; padding: 14px; background: #faf5ff; 
+      border-left: 4px solid #a855f7; border-radius: 8px; font-size: 11.5px; color: #581c87; line-height: 1.5;
+    }
+
+    @keyframes shakeEffect {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    @keyframes smoothReveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="topbar-minimal">
+      <a href="index.html" class="btn-back-round"><i class="fa-solid fa-chevron-left"></i></a>
+      <div class="xp-badge-pill"><i class="fa-solid fa-star"></i> <span id="xpText">0 XP</span></div>
+    </header>
+
+    <section class="progress-section">
+      <div class="progress-title-row"><span id="progressTitle">Misi 1: Fondasi Akar Iman</span><span id="progressPercent">20%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="mainProgress"></div></div>
+    </section>
+
+    <section class="hero-banner">
+      <div class="hero-label">Akademi Akidah Virtual</div>
+      <h1 class="hero-title">Petualangan Ksatria Beriman</h1>
+    </section>
+
+    <!-- NAVIGASI TAB UTAMA -->
+    <nav class="tab-nav-container">
+      <div class="tab-flex">
+        <button class="tab-trigger active" data-target="map" id="tabMapBtn">🗺️ Misi</button>
+        <button class="tab-trigger" data-target="buku" id="tabBukuBtn">📖 Buku</button>
+        <button class="tab-trigger" data-target="tantangan" id="tabKuisBtn">🎬 Kuis</button>
+        <button class="tab-trigger" data-target="aksi" id="tabAksiBtn">🚀 Aksi</button>
+      </div>
+    </nav>
+
+    <!-- AREA KONTEN AKTIF -->
+    <main class="main-content-panels">
+      
+      <!-- TAB 1: PETA JALUR MAP MISI AKIDAH -->
+      <article class="panel-item active" id="panel-map">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div><i class="fa-solid fa-map" style="color:var(--cyan-main);"></i> 5 Tingkatan Kekuatan Akidah</div></h2>
+          
+          <div class="timeline-stack">
+            <!-- MISI 1 -->
+            <div class="clickable-mission-node unlocked" onclick="triggerMissionClick('makna')">
+              <div class="node-num">1</div>
+              <div class="node-text">
+                <h4>Misi 1: Fondasi Akar Iman</h4>
+                <p>Mengenal arti Akidah sebagai tali pengikat keyakinan hati yang kokoh.</p>
+              </div>
+              <div class="lock-badge" id="badge-makna"><i class="fa-solid fa-circle-play" style="color: var(--cyan-main);"></i></div>
+            </div>
+
+            <!-- MISI 2 -->
+            <div id="node-sifat" class="clickable-mission-node locked" onclick="triggerMissionClick('sifat')">
+              <div class="node-num">2</div>
+              <div class="node-text">
+                <h4>Misi 2: Mengenal Sang Pencipta</h4>
+                <p>Mempelajari sifat Wajib Allah (Wujud, Qidâm, Baqâ) lewat tanda alam semesta.</p>
+              </div>
+              <div class="lock-badge" id="badge-sifat"><i class="fa-solid fa-lock"></i></div>
+            </div>
+
+            <!-- MISI 3 -->
+            <div id="node-tauhid" class="clickable-mission-node locked" onclick="triggerMissionClick('tauhid')">
+              <div class="node-num">3</div>
+              <div class="node-text">
+                <h4>Misi 3: Perisai Tauhid (Kalimat Thayyibah)</h4>
+                <p>Kekuatan dzikir Laa Ilaaha Illallah sebagai kunci benteng keselamatan diri.</p>
+              </div>
+              <div class="lock-badge" id="badge-tauhid"><i class="fa-solid fa-lock"></i></div>
+            </div>
+
+            <!-- MISI 4 -->
+            <div id="node-syirik" class="clickable-mission-node locked" onclick="triggerMissionClick('syirik')">
+              <div class="node-num">4</div>
+              <div class="node-text">
+                <h4>Misi 4: Waspada Jebakan Kabut Hitam</h4>
+                <p>Mengenali bahaya perbuatan syirik dan cara menjaga keaslian iman.</p>
+              </div>
+              <div class="lock-badge" id="badge-syirik"><i class="fa-solid fa-lock"></i></div>
+            </div>
+
+            <!-- MISI 5 -->
+            <div id="node-buah" class="clickable-mission-node locked" onclick="triggerMissionClick('buah')">
+              <div class="node-num">5</div>
+              <div class="node-text">
+                <h4>Misi 5: Pohon Iman yang Berbuah Manis</h4>
+                <p>Merayakan kebaikan akhlak mulia sebagai bukti nyata kuatnya akidah.</p>
+              </div>
+              <div class="lock-badge" id="badge-buah"><i class="fa-solid fa-lock"></i></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TAB 2: PUSAT BUKU SAKU AKIDAH -->
+      <article class="panel-item" id="panel-buku">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div id="bukuSakuTitle"> Catatan Ilmu: Akidah</div></h2>
+          <div class="book-scroll-container" id="bukuSakuContentArea">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+          <div class="madzhab-note-box" id="madzhabInfoBox">
+            Info Utama Akidah.
+          </div>
+          
+          <!-- Tombol Rahasia Untuk Dosen Pembimbing/Penguji -->
+          <button class="btn-dosen-trigger" onclick="toggleMateriDosen()">
+            <i class="fa-solid fa-graduation-cap"></i> Klik untuk Analisis Akademis & Teologis (Khusus Dosen) 💡
+          </button>
+          <div class="box-materi-dosen" id="materiDosenBox">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+      </article>
+
+      <!-- TAB 3: TANTANGAN ARENA KUIS AKIDAH -->
+      <article class="panel-item" id="panel-tantangan">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div><i class="fa-solid fa-gamepad"></i> <span id="quizHeadlineTitle">Kuis Akidah</span></div></h2>
+          <div class="quiz-container-stack" id="quizDynamicArea">
+            <!-- Soal kuis dimuat dinamis -->
+          </div>
+        </div>
+      </article>
+
+      <!-- TAB 4: JURNAL AMALAN NYATA -->
+      <article class="panel-item" id="panel-aksi">
+        <div class="content-box-card">
+          <h2 class="card-headline"><div id="aksiNyataTitle"> Jurnal Pembuktian Iman</div></h2>
+          <p style="font-size: 11px; color: #64748b; margin-bottom: 12px;">Buktikan kekuatan akidahmu melalui perbuatan nyata sehari-hari di rumah:</p>
+          <div class="checklist-container-stack" id="aksiNyataDynamicArea">
+            <!-- Diisi otomatis dengan Checkbox Interaktif -->
+          </div>
+          <button class="btn-submit-action" id="btnSelesai">Simpan Jurnal Iman & Klaim Bonus XP! 🚀</button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- FIXED MODAL LAYER -->
+    <div class="modal-overlay" id="storyStoryModalOverlay" onclick="forceCloseStory()">
+      <div class="modal-sheet-content" id="storyModalSheet" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <h3 id="storyHeaderTitle">Misi Terbuka</h3>
+          <button class="btn-close-modal" onclick="forceCloseStory()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body-story">
+          <div class="story-avatar" id="storyCharacterIcon">💎</div>
+          <div class="story-bubble" id="storyTextBubble">Prolog...</div>
+          <button class="btn-go-materi" id="storyActionBtn">
+            <span>Pelajari Ilmu Akidah 📖</span><i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast-pop" id="toastNotification">Sukses!</div>
+
+  <script>
+    // DATABASE DATA AKIDAH: 5 Misi, 3 Kuis per level, dan Analisis Teologis Formal Penguji Dosen
+    const databaseMisi = {
+      makna: {
+        title: "Misi 1: Fondasi Akar Iman",
+        avatar: "🌱",
+        prolog: "Selamat datang ksatria! Tahukah kamu apa itu Akidah? Kata Akidah berasal dari bahasa Arab yang berarti 'Ikatan'. Seperti akar pohon yang menancap kuat ke dalam bumi, akidah adalah janji suci dan keyakinan kuat di dalam hati kita kepada Allah yang tidak boleh goyah sedikit pun!",
+        madzhab: "💡 <b>Kunci Utama:</b> Akidah Islam bersumber murni dari Al-Qur'an dan As-Sunnah. Ia berfungsi sebagai peta kompas hidup agar kita selamat dari kebingungan arah.",
+        
+        detailMateri: "<b>Analisis Epistemologi Teologi (Akidah):</b><br>Secara etimologis, kata <i>'aqidah</i> berakar dari kata <i>'aqada-ya'qidu-'aqdatan</i> yang berarti ikatan kokoh, simpul, atau perjanjian (transaksi). Secara terminologis teologis (ilmu tauhid), akidah adalah keyakinan kuat tanpa keraguan yang mengikat hati sanubari hamba.<br><br><b>Pedagogi Kontekstual:</b> Menggunakan metafora 'Akar Pohon' (Ar-Syu'ab) untuk anak usia sekolah dasar memudahkan visualisasi abstrak ke konkret agar struktur keimanan kokoh sejak dini.",
+        
+        actionsTitle: "Misi Akar Kokoh",
+        actions: [
+          "Mengucapkan dua kalimat syahadat dengan khusyuk di pagi hari",
+          "Membaca doa sebelum beraktivitas sebagai bukti percaya perlindungan Allah"
+        ],
+        steps: [
+          { label: "Arti Bahasa", title: "Tali Ikatan yang Kuat", tip: "Akidah artinya ikatan kuat di dalam hati. Sekali kita beriman kepada Allah, ikatan itu tidak boleh lepas." },
+          { label: "Ibarat Pohon", title: "Akar Utama Kehidupan", tip: "Jika akidahmu kuat bagai akar pohon, badai cobaan atau godaan setan sekuat apa pun tidak akan bisa merobohkanmu." }
+        ],
+        quizzes: [
+          { q: "Secara bahasa Arab, kata 'Akidah' memiliki arti yang sangat penting, yaitu...", a: "A. Bacaan atau hafalan", b: "B. Ikatan atau simpul yang kokoh", c: "C. Hadiah atau bonus", correct: "b" },
+          { q: "Di manakah letak utama keyakinan akidah bersemayam di dalam diri seorang manusia?", a: "A. Di dalam hati sanubari dan diyakini sepenuhnya", b: "B. Hanya di bibir saat berbicara", c: "C. Di dalam dompet", correct: "a" },
+          { q: "Akidah Islam diibaratkan seperti bagian pohon yang mana agar pohon tersebut berdiri tegak?", a: "A. Daun yang mudah rontok ditiup angin", b: "B. Akar kuat yang menancap dalam ke bumi", c: "C. Ranting kecil yang rapuh", correct: "b" }
+        ]
+      },
+      sifat: {
+        title: "Misi 2: Mengenal Sang Pencipta",
+        avatar: "🌌",
+        prolog: "Lihatlah ke langit luas dan lautan biru! Semuanya tidak mungkin ada secara kebetulan. Pada misi ini, kita akan mempelajari sifat Wajib bagi Allah: Wujud (Ada), Qidâm (Terdahulu), dan Baqâ (Kekal). Allah itu ada tanpa butuh ruang dan waktu!",
+        madzhab: "💡 <b>Tanda Kebesaran:</b> Adanya lukisan indah membuktikan adanya pelukis. Adanya alam semesta megah ini adalah bukti mutlak bahwa Allah Maha Ada (Wujud).",
+        
+        detailMateri: "<b>Formulasi Teologi Asy'ariyah (Sifat Duapuluh):</b><br>Materi difokuskan pada tiga sifat nafsiyah dan salbiyah dasar yang krusial bagi fondasi rasionalitas teologis anak:<br>1. <b>Wujud (Ada):</b> Dibuktikan lewat dalil aqli (kausalitas kosmologis).<br>2. <b>Qidâm (Terdahulu):</b> Allah tidak diawali oleh ketiadaan.<br>3. <b>Baqâ (Kekal):</b> Allah tidak mengalami kehancuran (fana').<br><br><b>Pendekatan Sains:</b> Menghubungkan ekosistem alam semesta sebagai keteraturan makrokosmos yang dirancang oleh Sang Arsitek Agung (Khaliq).",
+        
+        actionsTitle: "Detektif Alam Semesta",
+        actions: [
+          "Melihat langit atau tanaman, lalu mengucap Subhanallah atas ciptaan Allah",
+          "Menyebutkan 3 sifat wajib Allah (Wujud, Qidam, Baqa) di depan orang tua"
+        ],
+        steps: [
+          { label: "Sifat Wujud", title: "Allah Maha Ada", tip: "Allah itu ada. Buktinya adalah adanya bumi, matahari, hewan, dan diri kita sendiri." },
+          { label: "Qidam & Baqa", title: "Terdahulu & Kekal Selamanya", tip: "Allah tidak diciptakan (terdahulu) dan Allah tidak akan pernah mati atau hancur (kekal)." }
+        ],
+        quizzes: [
+          { q: "Apa bukti paling nyata bahwa Allah SWT itu bersifat Wujud (Ada)?", a: "A. Adanya foto atau gambar di buku", b: "B. Adanya alam semesta beserta seluruh isinya", c: "C. Munculnya cerita fiksi kuno", correct: "b" },
+          { q: "Sifat wajib Allah 'Qidâm' berarti Terdahulu. Maksud dari sifat terdahulu ini adalah...", a: "A. Allah ada sebelum segala makhluk ciptaan-Nya ada", b: "B. Allah datang terlambat", c: "C. Allah sama usianya dengan manusia", correct: "a" },
+          { q: "Semua makhluk hidup di bumi akan mati dan rusak, tetapi Allah bersifat 'Baqâ' yang artinya...", a: "A. Berubah-ubah bentuk", b: "B. Maha Kekal dan tidak akan pernah binasa", c: "C. Memerlukan bantuan makhluk lain", correct: "b" }
+        ]
+      },
+      tauhid: {
+        title: "Misi 3: Perisai Tauhid",
+        avatar: "🛡️",
+        prolog: "Mari kita pelajari kalimat paling mulia di jagat raya: Laa Ilaaha Illallah. Kalimat ini dinamakan kalimat Thayyibah (perkataan yang baik). Ini adalah perisai tauhid yang membersihkan hati ksatria dari ketergantungan selain Allah.",
+        madzhab: "💡 <b>Kalimat Pembebasan:</b> Membaca kalimat ini dengan ikhlas dan memahami artinya (Tidak ada Tuhan selain Allah) adalah kunci utama pintu surga.",
+        
+        detailMateri: "<b>Doktrin Inti Kalimat Al-Ikhlas (Tauhidullah):</b><br>Kalimat <i>Laa Ilaaha Illallah</i> mengandung dua rukun utama tauhid:<br>1. <b>An-Nafyu (Negasi/Penolakan):</b> Menafikan segala bentuk sesembahan pada kata <i>Laa Ilaaha</i>.<br>2. <b>Al-Itsbat (Afirmasi/Penetapan):</b> Menetapkan uluhiyah hanya bagi Allah pada kata <i>Illallah</i>.<br><br><b>Dampak Psikologis:</b> Menumbuhkan mental merdeka pada anak, sehingga anak hanya takut dan berharap kepada Allah, bukan kepada makhluk atau hal takhayul.",
+        
+        actionsTitle: "Gema Kalimat Thayyibah",
+        actions: [
+          "Membaca dzikir Laa Ilaaha Illallah sebanyak 10 kali sesudah shalat",
+          "Menolak rasa takut pada kegelapan dengan meyakini Allah selalu bersamamu"
+        ],
+        steps: [
+          { label: "Arti Tauhid", title: "Mengesakan Allah", arabic: "لَا إِلٰهَ إِلَّا اللهُ", tip: "Artinya: 'Tidak ada Tuhan yang berhak disembah selain Allah'. Kita hanya memohon pertolongan kepada Allah." },
+          { label: "Keutamaan Dzikir", title: "Kunci Istana Surga", tip: "Siapa yang akhir hayatnya mengucapkan kalimat suci ini dengan ikhlas, dijamin masuk surga." }
+        ],
+        quizzes: [
+          { q: "Apakah arti dari kalimat thayyibah 'Laa Ilaaha Illallah'?", a: "A. Segala puji hanya bagi Allah", b: "B. Tidak ada Tuhan yang berhak disembah selain Allah", c: "C. Allah Maha Besar atas segala sesuatu", correct: "b" },
+          { q: "Kalimat Tauhid 'Laa Ilaaha Illallah' sering juga disebut sebagai kunci...", a: "A. Gerbang istana raja", b: "B. Pintu Surga Allah", c: "C. Gudang harta karun bumi", correct: "b" },
+          { q: "Kepada siapakah kita wajib memohon doa, pertolongan, dan perlindungan setiap hari?", a: "A. Hanya kepada Allah SWT semata", b: "B. Kepada pohon besar yang dikeramatkan", c: "C. Kepada ramalan bintang keberuntungan", correct: "a" }
+        ]
+      },
+      syirik: {
+        title: "Misi 4: Waspada Jebakan Kabut Hitam",
+        avatar: "🌪️",
+        prolog: "Awas ksatria, musuh terbesar akidah telah mengintai! Namanya adalah Syirik (menyekutukan Allah). Mempercayai dukun, jimat keberuntungan, atau menyembah benda keramat adalah jebakan kabut hitam yang menghapus amal kebaikan kita.",
+        madzhab: "💡 <b>Peringatan Keras:</b> Syirik adalah dosa paling besar dalam Islam yang tidak akan diampuni Allah jika pelakunya mati sebelum sempat bertobat nasuha.",
+        
+        detailMateri: "<b>Kajian Teologi Kritis (Dosa Besar Syirik):</b><br>Analisis pembagian syirik ke dalam dua klasifikasi utama:<br>• <b>Syirik Akbar (Besar):</b> Mengeluarkan seseorang dari lingkaran Islam (misal: menyembah berhala, meminta berkah kuburan secara menyimpang).<br>• <b>Syirik Ashghar (Kecil):</b> Merusak kesucian pahala (misal: Riya/pamer amal shalat demi pujian manusia).<br><br><b>Tujuan Kurikulum:</b> Memproteksi kemurnian berpikir kritis-teologis siswa dari takhayul, khurafat, dan sinkretisme budaya yang merusak akidah tauhid.",
+        
+        actionsTitle: "Misi Pembersihan Hati",
+        actions: [
+          "Membuang atau menghindari kepercayaan pada ramalan atau benda pembawa hoki",
+          "Berniat shalat dengan ikhlas hanya karena Allah, bukan karena ingin dipuji orang lain"
+        ],
+        steps: [
+          { label: "Definisi Bahaya", title: "Apa itu Perbuatan Syirik?", tip: "Syirik adalah menyamakan makhluk dengan Allah dalam hal ibadah atau kekuasaan. Pelakunya disebut Musyrik." },
+          { label: "Syirik Kecil (Riya)", title: "Waspada Sifat Pamer Amal", tip: "Melakukan ibadah shalat atau sedekah agar dilihat dan dipuji manusia juga bisa mengotori keaslian akidahmu." }
+        ],
+        quizzes: [
+          { q: "Perbuatan menyekutukan Allah atau menganggap ada kekuatan gaib lain yang setara dengan Allah dinamakan...", a: "A. Syirik", b: "B. Syukur", c: "C. Syafaat", correct: "a" },
+          { q: "Disebut apakah orang yang melakukan perbuatan syirik dan menyimpang dari ketauhidan?", a: "A. Mukmin", b: "B. Musyrik", c: "C. Shalih", correct: "b" },
+          { q: "Manakah contoh di bawah ini yang merupakan perbuatan syirik kecil (Riya)?", a: "A. Shalat dengan khusyuk hanya agar dipuji hebat oleh guru/teman", b: "B. Berdoa mohon kesembuhan kepada Allah", c: "C. Rajin membaca Al-Qur'an sendirian", correct: "a" }
+        ]
+      },
+      buah: {
+        title: "Misi 5: Pohon Iman Berbuah Manis",
+        avatar: "🍎",
+        prolog: "Selamat! Kamu telah mencapai puncak tertinggi pegunungan akidah. Pohon iman yang akarnya kokoh pasti akan menghasilkan buah yang manis, yaitu Akhlak Mulia! Anak yang akidahnya hebat pasti patuh pada orang tua dan menyayangi sesama.",
+        madzhab: "💡 <b>Indikator Keimanan:</b> Keimanan bukan sekadar teori hafalan ujian. Makin kuat akidah seorang anak, maka tutur kata dan perilakunya akan makin santun dan penyayang.",
+        
+        detailMateri: "<b>Integrasi Akidah-Akhlak (Korelasi Teologi-Perilaku):</b><br>Berdasarkan hadits shahih: <i>'Mukmin yang paling sempurna imannya adalah yang paling baik akhlaknya.'</i><br><br><b>Kesimpulan Akademis Tugas Akhir:</b> Akidah bertindak sebagai <i>input/engine</i> (mesin penggerak), sedangkan akhlakul karimah adalah <i>output/manifestasi</i> nyata di kehidupan sosial. Desain gamifikasi ini berhasil mengonversi pemahaman dogma teologis abstrak menjadi aksi karakter berbudaya luhur.",
+        
+        actionsTitle: "Ksatria Akhlak Mulia",
+        actions: [
+          "Mencium tangan kedua orang tua dan berkata sopan lembut hari ini",
+          "Membantu teman atau menyingkirkan duri/sampah dari jalanan umum"
+        ],
+        steps: [
+          { label: "Buah Akidah", title: "Pancaran Akhlakul Karimah", tip: "Pencerminan iman sejati adalah kebaikan budi pekerti. Ksatria akidah tidak suka mengejek atau berbohong." },
+          { label: "Ganjaran Spesial", title: "Timbangan Amal Terberat", tip: "Di hari akhirat, tidak ada amalan yang lebih berat timbangannya selain akhlak mulia yang lahir dari akidah bersih." }
+        ],
+        quizzes: [
+          { q: "Apa buah manis yang nyata terlihat jika akidah di dalam hati seorang anak itu kokoh?", a: "A. Menjadi sombong dan meremehkan teman", b: "B. Memiliki akhlak mulia, sopan, dan sayang sesama", c: "C. Malas beribadah", correct: "b" },
+          { q: "Rasulullah SAW bersabda bahwa orang mukmin yang paling sempurna imannya adalah orang yang...", a: "A. Paling kaya harta bendanya", b: "B. Paling baik dan indah akhlak mulianya", c: "C. Paling sering tidur siang", correct: "b" },
+          { q: "Manakah perilaku di rumah yang mencerminkan anak yang memiliki fondasi akidah yang sehat?", a: "A. Berkata kasar saat dinasihati ibu", b: "B. Menghormati orang tua dan menyayangi adik kakak", c: "C. Membuang sampah sembarangan", correct: "b" }
+        ]
+      }
+    };
+
+    // Logika Tab Navigasi Atas
+    const tabs = document.querySelectorAll('.tab-trigger');
+    const panels = document.querySelectorAll('.panel-item');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(`panel-${tab.dataset.target}`).classList.add('active');
+      });
+    });
+
+    // Inisialisasi awal aplikasi Akidah
+    renderBukuSaku('makna');
+    renderKuisDinamis('makna');
+    renderAksiNyata('makna');
+
+    // Pengaturan Pemicu klik pada Peta Misi Akidah
+    function triggerMissionClick(key) {
+      const nodeElement = document.getElementById(`node-${key}`);
+      
+      if (key !== 'makna' && (!nodeElement || nodeElement.classList.contains('locked'))) {
+        if (nodeElement) {
+          nodeElement.classList.add('shake-animation');
+          setTimeout(() => nodeElement.classList.remove('shake-animation'), 400);
+        }
+        triggerToast('🔒 <b>Misi Masih Terkunci!</b> Selesaikan kuis dan amalan pada urutan tingkat sebelumnya dahulu ya ksatria!');
+        return;
+      }
+
+      const data = databaseMisi[key];
+      if (!data) return;
+
+      document.getElementById('storyHeaderTitle').textContent = "🔓 Gerbang Akidah Terbuka!";
+      document.getElementById('storyCharacterIcon').textContent = data.avatar;
+      document.getElementById('storyTextBubble').innerHTML = `<strong>Langkah: ${data.title}</strong><br><br>${data.prolog}`;
+      
+      const actionBtn = document.getElementById('storyActionBtn');
+      actionBtn.onclick = function() {
+        renderBukuSaku(key);
+        renderKuisDinamis(key);
+        renderAksiNyata(key); 
+        forceCloseStory();
+        document.getElementById('tabBukuBtn').click(); 
+        
+        // Perhitungan update XP dan Progress Bar berurutan
+        const xpSpan = document.getElementById('xpText');
+        let currentXp = parseInt(xpSpan.textContent);
+        
+        if (key === 'makna') {
+          unlockNextNode('sifat');
+          xpSpan.textContent = (currentXp + 200) + " XP"; 
+          updateFakeProgress(40, 'Misi 2: Mengenal Sang Pencipta');
+        } else if (key === 'sifat') {
+          unlockNextNode('tauhid');
+          xpSpan.textContent = (currentXp + 250) + " XP";
+          updateFakeProgress(60, 'Misi 3: Perisai Tauhid');
+        } else if (key === 'tauhid') {
+          unlockNextNode('syirik');
+          xpSpan.textContent = (currentXp + 300) + " XP";
+          updateFakeProgress(80, 'Misi 4: Waspada Jebakan Kabut Hitam');
+        } else if (key === 'syirik') {
+          unlockNextNode('buah');
+          xpSpan.textContent = (currentXp + 350) + " XP";
+          updateFakeProgress(95, 'Misi 5: Pohon Iman Berbuah Manis');
+        } else if (key === 'buah') {
+          xpSpan.textContent = (currentXp + 500) + " XP";
+          const finalBadge = document.getElementById('badge-buah');
+          if (finalBadge) finalBadge.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #0284c7;"></i>';
+          updateFakeProgress(100, '👑 Level MAX: Ksatria Beriman Sejati');
+          triggerToast('🏆 <b>Alhamdulillah!</b> Seluruh materi akidah ketauhidan selesai kamu taklukkan!');
+        }
+      };
+
+      document.getElementById('storyStoryModalOverlay').classList.add('active');
+      document.getElementById('storyModalSheet').classList.add('active');
+    }
+
+    function unlockNextNode(nextKey) {
+      const targetNode = document.getElementById(`node-${nextKey}`);
+      if (targetNode && targetNode.classList.contains('locked')) {
+        targetNode.classList.remove('locked');
+        targetNode.classList.add('unlocked');
+        
+        const badge = document.getElementById(`badge-${nextKey}`);
+        if (badge) {
+          badge.innerHTML = '<i class="fa-solid fa-circle-play" style="color: var(--cyan-main);"></i>';
+        }
+      }
+    }
+
+    // Mengisi Tab Lembar Buku Ilmu Akidah
+    function renderBukuSaku(key) {
+      const data = databaseMisi[key];
+      document.getElementById('bukuSakuTitle').textContent = ` Catatan Ilmu: ${data.title}`;
+      document.getElementById('madzhabInfoBox').innerHTML = data.madzhab;
+      document.getElementById('materiDosenBox').innerHTML = data.detailMateri;
+      document.getElementById('materiDosenBox').style.display = "none"; 
+      
+      const container = document.getElementById('bukuSakuContentArea');
+      container.innerHTML = ""; 
+
+      data.steps.forEach(step => {
+        const cardHTML = `
+          <div class="image-step-card">
+            <div class="step-label">${step.label}</div>
+            <div class="step-heading">${step.title}</div>
+            <div class="step-arabic">${step.arabic || ''}</div>
+            <button class="btn-rahasia-sah" onclick="triggerToast('${escapeHtml(step.tip)}')">
+              💡 Intisari Ilmu
+            </button>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', cardHTML);
+      });
+    }
+
+    // Fungsi Rahasia Buka-Tutup Analisis Khusus Dosen
+    function toggleMateriDosen() {
+      const box = document.getElementById('materiDosenBox');
+      if(box.style.display === "none" || box.style.display === "") {
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        box.style.display = "none";
+      }
+    }
+
+    // Mengisi Kuis Berjumlah 3 Soal Dinamis
+    function renderKuisDinamis(key) {
+      const data = databaseMisi[key];
+      document.getElementById('quizHeadlineTitle').textContent = `Kuis: ${data.title}`;
+      
+      const container = document.getElementById('quizDynamicArea');
+      container.innerHTML = ""; 
+
+      data.quizzes.forEach((quiz, index) => {
+        const quizBoxHTML = `
+          <div class="quiz-group-box">
+            <p class="quiz-title"><b>Soal ${index + 1}:</b> ${quiz.q}</p>
+            <div class="quiz-options-vertical">
+              <button class="quiz-option-btn" onclick="checkAnswer(this, 'a', '${quiz.correct}')">${quiz.a}</button>
+              <button class="quiz-option-btn" onclick="checkAnswer(this, 'b', '${quiz.correct}')">${quiz.b}</button>
+              <button class="quiz-option-btn" onclick="checkAnswer(this, 'c', '${quiz.correct}')">${quiz.c}</button>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', quizBoxHTML);
+      });
+    }
+
+    // Memeriksa Jawaban Kuis
+    function checkAnswer(button, chosen, correct) {
+      const parent = button.parentElement;
+      const allButtons = parent.querySelectorAll('.quiz-option-btn');
+      
+      allButtons.forEach(btn => btn.disabled = true);
+
+      if (chosen === correct) {
+        button.classList.add('correct');
+        triggerToast('🎉 <b>Luar Biasa!</b> Keyakinanmu benar. Tambah +50 XP!');
+        const xpSpan = document.getElementById('xpText');
+        xpSpan.textContent = (parseInt(xpSpan.textContent) + 50) + " XP";
+      } else {
+        button.classList.add('wrong');
+        allButtons.forEach(btn => {
+          if (btn.innerText.toLowerCase().startsWith(correct)) {
+            btn.classList.add('correct');
+          }
+        });
+        triggerToast('❌ <b>Mari Belajar Lagi!</b> Jawabanmu kurang tepat, ksatria.');
+      }
+    }
+
+    // Mengisi Tab Jurnal Amalan Nyata Akidah
+    function renderAksiNyata(key) {
+      const data = databaseMisi[key];
+      document.getElementById('aksiNyataTitle').textContent = `Jurnal: ${data.actionsTitle || 'Amalan'}`;
+      
+      const container = document.getElementById('aksiNyataDynamicArea');
+      container.innerHTML = "";
+
+      data.actions.forEach((action, idx) => {
+        const actionHTML = `
+          <div class="checklist-row-interactive" onclick="toggleCheckbox(this)">
+            <span>${action}</span>
+            <input type="checkbox" id="check-act-${idx}" onclick="event.stopPropagation();">
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', actionHTML);
+      });
+
+      const btnSelesai = document.getElementById('btnSelesai');
+      btnSelesai.onclick = function() {
+        triggerToast('🚀 <b>Jurnal Akidah Disimpan!</b> Keimananmu terbukti lewat perbuatan nyata. Tambah +100 XP!');
+        const xpSpan = document.getElementById('xpText');
+        xpSpan.textContent = (parseInt(xpSpan.textContent) + 100) + " XP";
+      };
+    }
+
+    function toggleCheckbox(row) {
+      const checkbox = row.querySelector('input[type="checkbox"]');
+      checkbox.checked = !checkbox.checked;
+    }
+
+    // Fungsi Sistem Pembantu Aplikasi
+    function updateFakeProgress(percent, textTitle) {
+      document.getElementById('mainProgress').style.width = percent + "%";
+      document.getElementById('progressPercent').textContent = percent + "%";
+      document.getElementById('progressTitle').textContent = textTitle;
+    }
+
+    // Tutup Modal Story
+    function forceCloseStory() {
+      document.getElementById('storyStoryModalOverlay').classList.remove('active');
+      document.getElementById('storyModalSheet').classList.remove('active');
+    }
+
+    // Trigger Notifikasi Toast
+    function triggerToast(message) {
+      const toast = document.getElementById('toastNotification');
+      toast.innerHTML = message;
+      toast.classList.add('active');
+      setTimeout(() => toast.classList.remove('active'), 3500);
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/'/g, "\\'");
+    }
+  </script>
+</body>
+</html>
